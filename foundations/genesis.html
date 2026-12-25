@@ -15,13 +15,14 @@
 <p>Conceptual discovery, mathematical evidence and interactive laboratories.</p>
 <section class="panel" id="loading" aria-live="polite"><p id="message">Opening your private Foundations archive…</p><a href="./">Return to Foundations / sign in</a></section>
 <div id="content" hidden>
+<section class="panel"><label for="investigation">Select an investigation</label><select id="investigation" style="width:100%"></select></section>
 <section class="panel">
 <div class="row between"><span class="eyebrow" id="id"></span><span class="status" id="status"></span></div>
 <h2 id="title"></h2><p id="meta"></p>
 <div class="cols"><div class="stat"><small>Genesis resolved</small><b id="progress"></b></div><div class="stat"><small>Recorded learner turns</small><b id="turns"></b></div><div class="stat"><small>Next investigation</small><b id="next" style="font-size:18px"></b></div></div>
 <p><a id="drive" target="_blank" rel="noopener noreferrer">Open original private Drive archive</a></p>
 </section>
-<section class="panel">
+<section class="panel" data-investigation="G01">
 <div class="eyebrow">Laboratory 01 · Quantity versus identity</div><h2>The merchant's gate</h2>
 <p>Match one stone to every departing sheep, then compare returning sheep. Change the number returning or substitute a sheep without changing the total.</p>
 <div class="cols"><label>Morning flock <b id="morningN">6</b><input id="morning" type="range" min="1" max="20" value="6"></label><label>Evening flock <b id="eveningN">6</b><input id="evening" type="range" min="0" max="24" value="6"></label></div>
@@ -30,7 +31,7 @@
 <p><small>Evening sheep · identifiers distinguish individuals</small></p><div class="tokens" id="sheep"></div>
 <div class="hint" id="quantity" aria-live="polite"></div><p id="identity"></p>
 </section>
-<section class="panel">
+<section class="panel" data-investigation="G01">
 <div class="eyebrow">Laboratory 02 · Positional weights</div><h2>Zero-free base 9</h2>
 <p>Every occupied pouch contains 1–9 packets. The packet size is 1, 9, 81, 729, … coins.</p>
 <div class="row"><label for="n">Decimal total</label><input type="number" min="1" max="100000000" step="1" id="n" value="90"><button id="minus">−1 coin</button><button class="primary" id="plus">+1 coin</button></div>
@@ -39,9 +40,16 @@
 <div class="pouches" id="pouches"></div><div class="formula" id="sum"></div><div class="hint" id="carry" aria-live="polite"></div>
 <details><summary>Proof recall · tutor-supplied formalization</summary><p><b>Existence.</b> If r terminal digits reset from 9 to 1, the next digit increases by 1 (or a new digit is created). Net change: 9ʳ − 8(1 + 9 + … + 9ʳ⁻¹) = 1. Start at 1 and repeat.</p><p><b>Uniqueness.</b> If 9Q + a = 9P + b for a,b ∈ {1,…,9}, then 9(Q − P) = b − a. Since −8 ≤ b − a ≤ 8, the only possible multiple of 9 is 0. Thus a = b and Q = P. Repeat until the quotients vanish.</p><p><small>These formal proofs were supplied by the tutor; independent general proof mastery was not established.</small></p></details>
 </section>
+<section class="panel" data-investigation="G02" hidden>
+<div class="eyebrow">Laboratory · Learner's construction</div><h2>Matching natural numbers and rationals</h2>
+<p>Choose a row and an element position to explore your correspondence. Bases are the successive smallest integers not previously generated as powers. Rational rows alternate positive and negative reduced fractions, with zero included only in the first row.</p>
+<div class="cols"><label>Row number <input type="number" id="g2row" min="1" max="30" step="1" value="3"></label><label>Element position <input type="number" id="g2pos" min="1" max="30" step="1" value="4"></label></div>
+<div class="cols" id="g2pair"></div><div class="hint" id="g2note"></div>
+<p><small>Finite interactive preview of the infinite construction; the proof is documented below.</small></p>
+</section>
 <section class="panel">
-<div class="eyebrow">Private evidence</div><h2>Full G01 dialogue</h2>
-<p>Preserved learner words, tutor interventions, proof record and audit. Original chat widgets are reconstructed above; the archival text retains its documented limitations.</p>
+<div class="eyebrow">Private evidence</div><h2 id="dialogueTitle">Investigation dialogue</h2>
+<p id="dialogueScope"></p>
 <div class="row"><input id="search" class="filter" type="search" placeholder="Search transcript…" aria-label="Search transcript"><select id="role" aria-label="Filter speaker"><option value="all">All entries</option><option value="learner">Learner</option><option value="tutor">Tutor</option></select><small id="matches"></small></div>
 <details><summary>Archival scope and assessment</summary><div class="transcript" id="scope"></div></details>
 <div id="entries"></div>
@@ -75,6 +83,22 @@ function flock(){
  $('identity').textContent=missing||extra?'Identity record: '+missing+' original sheep absent, '+extra+' unfamiliar sheep present. Quantity comparison alone cannot identify substitutions.':'Identity record: every original sheep is present.';
 }
 for(const id of ['morning','evening','substitute'])$(id).oninput=flock;
+function gcd(a,b){while(b){const t=a%b;a=b;b=t}return a}
+function g2draw(){
+ const row=Number($('g2row').value),pos=Number($('g2pos').value);
+ if(!Number.isInteger(row)||row<1||row>30||!Number.isInteger(pos)||pos<1||pos>30){$('g2note').textContent='Choose whole numbers between 1 and 30.';$('g2pair').replaceChildren();return}
+ const bases=[],covered=new Set();
+ for(let x=2;bases.length<row;x++){if(covered.has(x))continue;bases.push(x);for(let y=x;y<=10000;y*=x)covered.add(y)}
+ const base=bases[row-1],q=Math.ceil(row/2),sign=row%2?1:-1;
+ const natural=BigInt(base)**BigInt(row===1?pos-1:pos);
+ let p=0;
+ if(row===1)p=pos-1;else{let k=0;while(k<pos){p++;if(gcd(p,q)===1)k++}}
+ const rational=q===1?String(sign*p):String(sign*p)+'/'+q;
+ const items=[['Natural-number partner',natural.toString()],['Rational-number partner',rational]];
+ $('g2pair').replaceChildren(...items.map(([label,value])=>{const b=el('div',undefined,'stat');b.append(el('small',label),el('b',value));return b}));
+ $('g2note').textContent='Row A'+row+' uses base '+base+'; paired with B'+(sign*q)+'. Position '+pos+' in both rows. '+(row===1?'First row begins with 2⁰=1 and 0/1.':'Numerators are tested in increasing absolute value, skipping common prime factors with the denominator.');
+}
+$('g2row').oninput=g2draw;$('g2pos').oninput=g2draw;
 let entries=[];
 function transcript(t){
  const start=t.indexOf('01 | Opening scenario'),end=t.lastIndexOf('POST-SESSION AUDIT AND SOURCE NOTES');if(start<0||end<start)throw Error('Archive format is unavailable.');
@@ -87,10 +111,20 @@ $('search').oninput=render;$('role').onchange=render;
 async function open(){
  if(deviceMode()||!session()?.user?.id){$('message').textContent='Sign in with your Chrono-Deck account to open your private Genesis evidence. Device-only mode cannot read cloud records.';return}
  const owner=session().user.id;const row=await load(owner);if(session()?.user?.id!==owner||deviceMode())throw Error('Account changed. Reopen Foundations.');
- const g=row?.archive?.genesis?.G01;if(!g||typeof g.transcript!=='string'){$('message').textContent='No G01 evidence has been saved for this account.';return}
- $('id').textContent=g.id;$('status').textContent=g.status;$('title').textContent=g.title;$('meta').textContent=g.date+' · retrospective investigation';$('progress').textContent=Object.values(row.archive.genesis).filter(x=>x.status?.startsWith('Resolved')).length+' / 33';$('turns').textContent=g.learnerTurns;$('next').textContent=g.next;
- const link=new URL(g.driveUrl);if(link.protocol==='https:'&&link.hostname==='docs.google.com'&&link.pathname.startsWith('/document/d/'))$('drive').href=link.href;else $('drive').hidden=true;
- transcript(g.transcript);flock();draw(90,90);$('loading').hidden=true;$('content').hidden=false;
+ const records=Object.values(row?.archive?.genesis||{}).filter(g=>g&&typeof g.transcript==='string').sort((a,b)=>a.id.localeCompare(b.id));
+ if(!records.length){$('message').textContent='No Genesis evidence has been saved for this account.';return}
+ const select=$('investigation');select.replaceChildren(...records.map(g=>{const o=el('option',g.id+' · '+g.title);o.value=g.id;return o}));
+ function show(id){
+ const g=records.find(x=>x.id===id)||records[records.length-1];select.value=g.id;
+ $('id').textContent=g.id;$('status').textContent=g.status;$('title').textContent=g.title;$('meta').textContent=g.date+' · retrospective investigation';$('progress').textContent=records.filter(x=>x.status?.startsWith('Resolved')).length+' / 33';$('turns').textContent=g.learnerTurns;$('next').textContent=g.next;
+ const anchor=$('drive');anchor.hidden=true;anchor.removeAttribute('href');if(g.driveUrl){try{const link=new URL(g.driveUrl);if(link.protocol==='https:'&&link.hostname==='docs.google.com'&&link.pathname.startsWith('/document/d/')){anchor.href=link.href;anchor.hidden=false}}catch{}}
+ for(const section of document.querySelectorAll('[data-investigation]'))section.hidden=section.dataset.investigation!==g.id;
+ $('dialogueTitle').textContent=g.id+' dialogue and evidence';
+ $('dialogueScope').textContent=g.id==='G02'?'Learner replies are preserved verbatim from available context; tutor interventions are editorial summaries. The audit distinguishes learner discoveries from supplied formal proof.':'Preserved learner words, tutor interventions, proof record and audit. Original chat widgets are reconstructed above; the archival text retains its documented limitations.';
+ $('search').value='';$('role').value='all';transcript(g.transcript);if(g.id==='G01'){flock();draw(90,90)}if(g.id==='G02')g2draw();
+ }
+ select.onchange=()=>{show(select.value);history.replaceState(null,'','?id='+encodeURIComponent(select.value))};
+ show(new URLSearchParams(location.search).get('id')||records[records.length-1].id);$('loading').hidden=true;$('content').hidden=false;
  const protect=()=>{if(session()?.user?.id!==owner||deviceMode()){ $('content').hidden=true;$('entries').replaceChildren();$('scope').textContent='';$('audit').textContent='';entries=[];location.replace('./')}};
  window.addEventListener('storage',protect);window.addEventListener('pageshow',protect);
 }
