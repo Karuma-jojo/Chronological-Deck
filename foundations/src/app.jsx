@@ -7,15 +7,16 @@ import {title,topic,original66,problems} from './lessons'
 import Mountains from './Mountains'
 const $=document.getElementById('root'),root=createRoot($)
 const pages=['Dashboard','Foundations','Lesson history','Pocket Math Notes'], icons=[LayoutDashboard,Layers,History,BookOpen]
-const nums=Array.from({length:120},(_,i)=>i+1),blank={point:71,goal:100,lessons:{},notes:[],marks:[],hidden:[],style:'Adaptive'}
+const nums=Array.from({length:100},(_,i)=>i+1),blank={point:71,goal:100,lessons:{},notes:[],marks:[],hidden:[],style:'Adaptive'}
 const today=()=>new Date().toISOString(), stamp=d=>new Date(d).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})
 const archiveDate=n=>{const value=archive.by[n]?.match(/(?:\d+[–-])?(\d{1,2}) Dec(?:ember)? 2026/g)?.at(-1);return value?'Dec '+value.match(/(\d{1,2}) Dec/)[1]+', 2026':'Dec 2026'}
 const hasRecord=n=>Boolean(archive.by[n])
 const status=n=>hasRecord(n)?archive.statuses?.[n]||(n===66?'Deferred':'Resolved'):'Upcoming'
-const make=(n)=>({status:status(n),concepts:'',confidence:0,events:[],prompt:n===66&&hasRecord(n)?original66:n<=70?'Reconstruct the key idea behind “'+title(n)+'” in your own words. Test it on a new example.':problems[n-71][1],tasks:(n===66&&hasRecord(n)?['T ⇒ S','U ⇒ S','T ⇒ U','U ⇒ T']:['']).map(label=>({label,work:'',result:'Not attempted'}))})
+const released=n=>archive.released?.[n], locked=n=>n>=81&&!released(n)
+const make=(n)=>({status:status(n),concepts:'',confidence:0,events:[],prompt:n===66&&hasRecord(n)?original66:n<=70?'Reconstruct the key idea behind “'+title(n)+'” in your own words. Test it on a new example.':(released(n)?.prompt||problems[n-71][1]),tasks:(n===66&&hasRecord(n)?['T ⇒ S','U ⇒ S','T ⇒ U','U ⇒ T']:['']).map(label=>({label,work:'',result:'Not attempted'}))})
 let owner,archive,version,model,notify,signal,busy=false,dirty=false,fail='',timer
 function exportData(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({state:model,archive},null,2)],{type:'application/json'}));a.download='SPiRE-Foundation-'+model.point+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-function change(delta,immediate=false){model={...model,...delta};notify(model);dirty=true;signal(fail||'Saving');clearTimeout(timer);if(!fail)timer=setTimeout(save,immediate?0:550)}
+function change(delta,immediate=false){model={...model,...delta,goal:100};if(!Number.isInteger(model.point)||model.point<1||model.point>100)model.point=81;notify(model);dirty=true;signal(fail||'Saving');clearTimeout(timer);if(!fail)timer=setTimeout(save,immediate?0:550)}
 async function save(){
  if(busy||!dirty||fail)return
  busy=true;dirty=false
@@ -28,14 +29,14 @@ window.addEventListener('beforeunload',e=>{if(dirty||busy){e.preventDefault();e.
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()})
 const route=()=>location.hash.slice(1).split('/')
 function go(to){location.hash=to}
-function lesson(n){return model.lessons[n]||make(n)}
+function lesson(n){const base=make(n),saved=model.lessons[n];if(locked(n))return base;if(n>=81)return {...(saved?.prompt===base.prompt?saved:base),prompt:base.prompt,name:released(n)?.title,status:base.status};return saved?{...saved,status:hasRecord(n)?base.status:saved.status}:base}
 function update(n,patch,event,immediate=false){
  const old=lesson(n),row={...old,...patch,updated:today()}
  if(event)row.events=[...old.events,{...event,time:today()}]
  if(!patch.status&&old.status==='Upcoming')row.status='In progress'
- change({lessons:{...model.lessons,[n]:row}},immediate||!!event)
+ const prior=model.lessons[n];const legacy=n>=81&&prior&&prior.prompt!==old.prompt?{legacyLessons:{...model.legacyLessons,[n]:prior}}:{};change({...legacy,lessons:{...model.lessons,[n]:row}},immediate||!!event)
 }
-const getTitle=n=>lesson(n).name||title(n)
+const getTitle=n=>locked(n)?'Sealed investigation':released(n)?.title||lesson(n).name||title(n)
 function Pill({s}){return <span className={'pill '+s.split(' ')[0]}>{s==='Resolved'?<CircleCheck/>:s==='Deferred'?<PauseCircle/>:null}{s}</span>}
 function Modal({title,close,children}){
  const el=ref();effect(()=>{const d=el.current;d.showModal();return ()=>d.close()},[])
@@ -47,7 +48,7 @@ function App(){
  effect(()=>{window.onhashchange=()=>{hashSet(route());show('');window.scrollTo(0,0)}},[])
  effect(()=>{if(msg){let t=setTimeout(()=>say(''),3200);return ()=>clearTimeout(t)}},[msg])
  const [tab,id]=hash,n=+id,idx=['','foundations','history','notes'].indexOf(tab),close=()=>show('')
- const practice=(i,pin=true)=>{if(pin&&i!==model.point)change({point:i},true);go('practice/'+i)}
+ const practice=(i,pin=true)=>{if(pin&&!locked(i)&&i!==model.point)change({point:i},true);go('practice/'+i)}
  const source=(i)=>go('record/'+i)
  const props={m,show,say,close,practice,source}
  return <>
@@ -55,7 +56,7 @@ function App(){
  <nav>{pages.map((p,i)=>{let Icon=icons[i];return <a key={i} href={['#','#foundations','#history','#notes'][i]} className={(idx===i||(i===1&&tab==='practice')||(i===2&&tab==='record'))?'active':''}><Icon/><span>{p}</span></a>})}</nav>
  <div className="navtools"><button className="icon" onClick={()=>show('settings')} aria-label="Settings"><Settings/></button><button className="avatar" onClick={()=>show('settings')} aria-label="Study settings">{owner==='device'?'D':session()?.user?.email?.[0]?.toUpperCase()||'S'}</button></div></div></header>
  <main>{owner==='device'&&<div className="deviceLabel">This browser only · Export backups in Study settings</div>}{fail&&<div className="warning"><CloudOff/>{sync}. Export this draft before reloading. <button onClick={exportData}>Export</button>{!fail.includes('elsewhere')&&<button onClick={()=>{fail='';save()}}>Retry</button>}</div>}
- {n>=1&&n<=120&&Number.isInteger(n)&&['practice','record'].includes(tab)?<Practice key={tab+n} n={n} record={tab==='record'} {...props} sync={sync}/>:idx===1||idx===2?<Browse key={idx} history={idx===2} {...props}/>:idx===3?<Notes {...props}/>:<Dashboard {...props} sync={sync}/>}
+ {n>=1&&n<=100&&Number.isInteger(n)&&['practice','record'].includes(tab)?<Practice key={tab+n} n={n} record={tab==='record'} {...props} sync={sync}/>:idx===1||idx===2?<Browse key={idx} history={idx===2} {...props}/>:idx===3?<Notes {...props}/>:<Dashboard {...props} sync={sync}/>}
  </main>
  {modal==='settings'&&<SettingsDialog {...props}/>}
  {modal==='saves'&&<Saves {...props}/>}
@@ -65,7 +66,7 @@ function App(){
 function Sync({sync}){return <span className="sync">{sync==='Saved'?<CloudCheck/>:<CloudUpload/>}{sync==='Saved'?(owner==='device'?'Saved on this device':'All changes saved'):sync==='Saving'?'Saving…':sync}</span>}
 const visited=()=>nums.filter(n=>hasRecord(n)||model.lessons[n]).sort((a,b)=>(lesson(b).updated||'').localeCompare(lesson(a).updated||'')||b-a)
 function Dashboard({m,show,sync,practice,source}){
- const n=m.point,l=lesson(n),active=nums.slice(0,m.goal),count=s=>active.filter(i=>lesson(i).status===s).length,r=count('Resolved'),d=count('Deferred'),p=count('In progress'),hold=nums.find(i=>i!==n&&lesson(i).status==='Deferred'),next=nums.find(i=>i!==n&&i>70&&lesson(i).status==='Upcoming')
+ const n=m.point,l=lesson(n),active=nums.slice(0,m.goal),count=s=>active.filter(i=>lesson(i).status===s).length,r=count('Resolved'),d=count('Deferred'),p=count('In progress'),hold=nums.find(i=>i!==n&&lesson(i).status==='Deferred'),next=nums.find(i=>i!==n&&i>70&&!locked(i)&&lesson(i).status==='Upcoming')
  return <>
  <div className="between pageTitle"><h1>Dashboard</h1><div className="inline"><Sync sync={sync}/><button onClick={()=>show('saves')}><Bookmark/>Save points<ChevronDown size={15}/></button></div></div>
  <section className="hero"><Mountains/><div className="heroText"><div className="eyebrow"><span className="dash"/>{'Current save point'}</div>
@@ -73,7 +74,7 @@ function Dashboard({m,show,sync,practice,source}){
  <div className="inline"><button className="primary" onClick={()=>practice(n)}><Play size={17}/>{l.status==='Upcoming'?'Start practice':'Continue practice'}</button><button className="soft" onClick={()=>go('foundations')}><Layers/>Browse Foundations</button></div></div></section>
  <div className="grid">
  <section className="panel progress"><div className="between"><h3><ChartNoAxesColumn/>Foundation progress</h3><button className="icon" aria-label="Edit progress target" onClick={()=>show('settings')}><SlidersHorizontal size={17}/></button></div>
- <div className="score"><b>{r}</b><span>/ {m.goal}</span><small>resolved</small><div className="goal">Target range <strong>80–120</strong></div></div>
+ <div className="score"><b>{r}</b><span>/ {m.goal}</span><small>resolved</small><div className="goal">Chapter target <strong>100</strong></div></div>
  <div className="track" aria-label={r+' resolved of '+m.goal}>{active.map(i=><i key={i} className={lesson(i).status.split(' ')[0]} title={'Foundation '+i+' · '+lesson(i).status}/>)}</div>
  <div className="legend">{[[r,'Resolved'],[d,'Deferred'],...(p?[[p,'In progress']]:[]),[m.goal-r-d-p,'Upcoming']].map(([number,s])=><span key={s}><i className={s.split(' ')[0]}/>{number} {s.toLowerCase()}</span>)}</div></section>
  <section className="panel deferred"><div className="between"><h3><Bookmark/>{hold?'Deferred work':next?'Next new lesson':'Save point'}</h3>{hold&&<Pill s="Deferred"/>}</div>
@@ -105,10 +106,10 @@ function SettingsDialog({m,close,say}){
  }
 
  const [goal,g]=state(m.goal),[style,s]=state(m.style)
- return <Modal title="Study settings" close={close}><label>Foundation target<input type="number" min={80} max={120} value={goal} onChange={e=>g(+e.target.value)}/></label><p>Choose 80–120. Your target changes the dashboard count. All 120 lessons stay available.</p>
+ return <Modal title="Study settings" close={close}><label>Chapter target<input type="number" value={100} readOnly/></label><p>Chapter 000 ends at Foundation 100. Future source-first investigations are released by your tutor; no extra drill bank is active.</p>
  <label>Practice guidance<select value={style} onChange={e=>s(e.target.value)}><option>Adaptive</option><option>Hints on request only</option></select></label>
  <p>Adaptive guidance offers a small hint when you select “I’m stuck”. Hints are always available on request. You decide when to move on.</p>
- <button className="primary" disabled={!Number.isInteger(goal)||goal<80||goal>120} onClick={()=>{change({goal,style},true);close();say('Study settings updated')}}>Save settings</button>
+ <button className="primary" onClick={()=>{change({goal:100,style},true);close();say('Study settings updated')}}>Save settings</button>
  <hr/><h3>Records & backup</h3><p>{owner==='device'?'Work stays in this browser. Clearing site data removes your device copy.':'Signed in to Chrono-Deck as '+session()?.user?.email+'.'} Backups contain private records. Drive and other copies stay separate.</p>
  <button onClick={exportData}><Download/>Export all records</button>
  <label>Import a SPiRE backup<input type="file" accept=".json,application/json" onChange={readBackup}/></label>
@@ -119,12 +120,12 @@ function SettingsDialog({m,close,say}){
 }
 function Saves({m,close,practice,say}){
  const [n,set]=state(m.point),[name,rename]=state('')
- const valid=n>=1&&n<=120&&Number.isInteger(n)
+ const valid=n>=1&&n<=100&&Number.isInteger(n)&&!locked(n)
  return <Modal title="Save points" close={close}><p>Resume any Foundation without changing earlier results. Your work is saved as you type.</p>
- <label>Foundation number<input type="number" value={n} onChange={e=>set(+e.target.value)} min={1} max={120}/></label>
- <label>Bookmark label (optional)<input value={name} onChange={e=>rename(e.target.value)} placeholder={valid?getTitle(n):'Enter 1–120'}/></label>
+ <label>Foundation number<input type="number" value={n} onChange={e=>set(+e.target.value)} min={1} max={100}/></label>
+ <label>Bookmark label (optional)<input value={name} onChange={e=>rename(e.target.value)} placeholder={valid?getTitle(n):'Enter a released Foundation (1–100)'}/></label>
  <div className="inline"><button className="primary" disabled={!valid} onClick={()=>{change({point:n,marks:[{n,name:name.trim()||getTitle(n)},...m.marks.filter(x=>x.n!==n)]},true);close();say('Resume point set to Foundation '+n)}}>Set save point</button><button disabled={!valid} onClick={()=>{close();practice(n)}}>Resume now</button></div>
- <hr/><h3>Saved Foundations</h3>{[{n:m.point,name:'Current'},...m.marks,...(hasRecord(66)?[{n:66,name:lesson(66).status},{n:71,name:'After Foundation 70'}]:[])].filter((x,i,a)=>a.findIndex(y=>x.n===y.n)===i).map((x,i)=><button key={i} className="choice" onClick={()=>{close();practice(x.n)}}>Foundation {x.n} · {x.name}<ChevronRight/></button>)}</Modal>
+ <hr/><h3>Saved Foundations</h3>{[{n:m.point,name:'Current'},...m.marks,...(hasRecord(66)?[{n:66,name:lesson(66).status},{n:81,name:'Source-first expedition'}]:[])].filter((x,i,a)=>x.n>=1&&x.n<=100&&!locked(x.n)&&a.findIndex(y=>x.n===y.n)===i).map((x,i)=><button key={i} className="choice" onClick={()=>{close();practice(x.n)}}>Foundation {x.n} · {x.name}<ChevronRight/></button>)}</Modal>
 }
 function Browse({m,source,practice,history}){
  const [q,set]=state(''),[filter,f]=state('All statuses')
@@ -134,7 +135,7 @@ function Browse({m,source,practice,history}){
  {!list.length?<div className="empty">No matching Foundations. Try a different search or status.</div>:history?<section className="panel recent"><Rows list={list} source={source}/></section>:nums.filter(x=>x%10===1).map(start=>{
  let block=list.filter(n=>n>=start&&n<start+10)
  return block.length>0&&<details key={start+q+filter} className="panel block" open={!!q||filter!=='All statuses'||block.includes(m.point)}><summary>Foundations {start}–{start+9}<span>{block.includes(m.point)?'Current block':block.filter(n=>lesson(n).status==='Resolved').length+' resolved'}<ChevronDown/></span></summary>
- {block.map(n=><button key={n} className="choice" onClick={()=>lesson(n).status==='Resolved'?source(n):practice(n)}><b>{n}</b><span>{getTitle(n)}<small>{topic(n)}{n>70?' · Suggested practice':''}</small></span><Pill s={lesson(n).status}/><ChevronRight/></button>)}</details>
+ {block.map(n=><button key={n} className="choice" onClick={()=>lesson(n).status==='Resolved'?source(n):practice(n)}><b>{n}</b><span>{getTitle(n)}<small>{topic(n)}{n>=81?(locked(n)?' · Awaiting tutor release':' · Source-first'):n>70?' · Practice record':''}</small></span><Pill s={lesson(n).status}/><ChevronRight/></button>)}</details>
  })}</>
 }
 function Practice({n,record,m,sync,practice,source,say}){
@@ -158,17 +159,18 @@ function Practice({n,record,m,sync,practice,source,say}){
  update(n,{}, {kind:stuck?'Stuck · small hint':'Requested hint',text,hint:true,assist:true,task:i,attempt:task.work})
  }
  const back=record?'history':'',trail=<Trail n={n} l={l}/>
+ if(locked(n))return <section className="panel box"><h1>Foundation {n} — sealed</h1><p>This source-first investigation is sealed. Ask your tutor to release the next problem after the preceding investigation is reviewed.</p><button onClick={()=>go('foundations')}>Back to Foundations</button></section>
  return <>
  <div className="between back"><button className="text" onClick={()=>go(back)}><ChevronLeft/>{record?'Lesson history':'Dashboard'}</button><Sync sync={sync}/></div>
  <div className="between pageTitle"><h1>Foundation {n}</h1><Pill s={l.status}/></div>
- <div className="subhead"><h2>{getTitle(n)}</h2><span>{topic(n)}{n>70&&l.prompt===make(n).prompt?' · Suggested practice':''}</span></div>
+ <div className="subhead"><h2>{getTitle(n)}</h2><span>{topic(n)}{n>=81?' · Source-first investigation':n>70&&l.prompt===make(n).prompt?' · Practice record':''}</span></div>
  {record?<><div className="inline actions"><button className="primary" onClick={()=>practice(n,false)}><PenLine/>Open practice</button><button onClick={()=>open('review')}>Review status & notes</button></div>
  <section className="panel box"><h3>Learning record</h3><p>{l.concepts||topic(n)}</p>{n===66&&hasRecord(n)&&<p className="pre">{original66}</p>}<p>Confidence · {l.confidence?l.confidence+' of 5':'Unrated'}</p>
  {hasRecord(n)&&<p>Original status · {status(n)}{n===66&&hasRecord(n)?' · Two counterexamples verified, four arguments deferred.':''} See the archive for the original work and assistance.</p>}
  {n>70&&<p className="pre">{l.prompt}</p>}
  <h4>Practice in this site · {attempted} attempted · {solved} solved</h4>{l.tasks.map((t,j)=><div key={j}><b>{t.label||'Problem '+(j+1)} · {t.result}</b><p className="pre">{t.work}</p></div>)}</section>{trail}</>:<>
  <div className="practice">
- <div><section className="panel box"><div className="between"><h3><BookOpen/>Problem</h3><button className="text" onClick={()=>edit(!editing)}><PenLine/>{editing?'Done':'Edit prompt'}</button></div>
+ <div><section className="panel box"><div className="between"><h3><BookOpen/>Problem</h3>{n<81&&<button className="text" onClick={()=>edit(!editing)}><PenLine/>{editing?'Done':'Edit prompt'}</button>}</div>
  {editing?<><label>Lesson title<input value={l.name??title(n)} onChange={e=>update(n,{name:e.target.value})}/></label><label>Problem<textarea rows="6" value={l.prompt} onChange={e=>update(n,{prompt:e.target.value})}/></label></>:<p className="pre prompt">{l.prompt}</p>}
  <hr/><div className="between"><h3>Your attempt</h3><button className="text" onClick={()=>{update(n,{tasks:[...l.tasks,{label:'',work:'',result:'Not attempted'}]});pick(l.tasks.length)}}><Plus/>Add problem</button></div>
  {l.tasks.length>1&&<div className="tabs">{l.tasks.map((t,j)=><button key={j} className={i===j?'selected':''} onClick={()=>pick(j)}>{t.label||'Problem '+(j+1)}</button>)}</div>}
@@ -185,7 +187,7 @@ function Practice({n,record,m,sync,practice,source,say}){
  <hr/><button className="text" onClick={()=>open('help')}><Plus/>Log assistance</button><button className="primary wide" onClick={()=>open('review')}>Review & finish</button>
  <button className="text wide" onClick={()=>{change({point:n},true);say('Dashboard will resume at Foundation '+n)}}><Bookmark/>Set as save point</button></section>
  <section className="panel box"><h3><BookMarked/>Pocket Math Notes</h3><p>Keep only the ideas you choose.</p><button className="text" onClick={()=>open('note')}><Plus/>Add a note</button></section></aside></div></>}
- <div className="between foot"><button disabled={n===1} onClick={()=>record?source(n-1):practice(n-1,false)}><ChevronLeft/>Previous</button><button disabled={n===120} onClick={()=>record?source(n+1):practice(n+1,false)}>Next Foundation<ChevronRight/></button></div>
+ <div className="between foot"><button disabled={n===1} onClick={()=>record?source(n-1):practice(n-1,false)}><ChevronLeft/>Previous</button><button disabled={n===100} onClick={()=>record?source(n+1):practice(n+1,false)}>Next Foundation<ChevronRight/></button></div>
  {modal==='review'&&<Review {...{l,n,close,say,record}}/>}
  {modal==='note'&&<EditNote {...{n,close,say}}/>}
  {modal==='help'&&<Modal title="Log assistance" close={close}><label>Type<select value={kind} onChange={e=>choose(e.target.value)}>{['Tutor feedback','Hint','Worked example','Solution seen','Book or reference','Other assistance','Correction to record'].map(s=><option key={s}>{s}</option>)}</select></label><label>What did you receive, and from whom?<textarea rows="5" value={extra} onChange={e=>more(e.target.value)}/></label><button className="primary" disabled={!extra.trim()} onClick={()=>{update(n,{},{kind,text:extra,assist:kind!=='Correction to record',task:i,attempt:task.work});more('');close();say('Evidence logged')}}>Save entry</button></Modal>}
@@ -202,13 +204,13 @@ function Review({l,n,close,say,record}){
  const [result,set]=state(suggestion),[body,write]=state(''),[heading,name]=state(getTitle(n)),[reason,explain]=state('')
  function commit(){
  const next=nums.find(x=>x>n&&lesson(x).status!=='Resolved'&&lesson(x).status!=='Deferred')
- const point=record||model.point!==n?model.point:result==='In progress'||!next||n===model.goal?n:next
+ const point=n>=81||record||model.point!==n?model.point:result==='In progress'||!next||n===model.goal?n:next
  update(n,{status:result},{kind:result===suggestion?'Review · '+result:'Learner override · '+result,text:'Suggested '+suggestion+'. Selected '+result+'. Confidence '+(l.confidence||'unrated')+'. '+(l.concepts?'Concepts: '+l.concepts+'. ':'')+' '+(reason||'')+'\n'+l.tasks.map((t,i)=>(t.label||'Problem '+(i+1))+' · '+t.result+(t.work?'\n'+t.work:'')).join('\n')})
  change({point,notes:body.trim()?[addNote(n,heading,body),...model.notes]:model.notes},true)
  close();say('Foundation '+n+' saved'+(body.trim()?' with a pocket note':''));if(!record)go('')
  }
  return <Modal title={'Review Foundation '+n} close={close}><p>{l.tasks.filter(t=>t.result!=='Not attempted').length} attempted · {l.tasks.filter(t=>t.result==='Solved').length} solved · {l.events.filter(e=>e.assist).length} new assistance entries</p>
- <div className="hint">Suggested status · <b>{suggestion}</b><p>Based on recorded outcomes and prior status. You decide whether the reasoning is complete.</p></div>
+ <div className="hint">Suggested status · <b>{suggestion}</b><p>This is your self-assessment. Tutor-verified resolution and mastery are separate; the official archive status changes only after tutor review.</p></div>
  <label>Your decision<select value={result} onChange={e=>set(e.target.value)}><option>Resolved</option><option>In progress</option><option>Deferred</option></select></label>
  <label>{result===suggestion?'Reflection':'Reason for override'} (optional)<input value={reason} onChange={e=>explain(e.target.value)}/></label><hr/>
  <h3><BookOpen/>Pocket Math Notes</h3><p>Only the text you select or write below will be added. Leave it blank to skip.</p>
@@ -280,7 +282,7 @@ function Portal({message='',first=false}){
  </main>
 }
 function start(j){
- archive=j.archive;version=j.version;model=j.state
+ archive=j.archive;version=j.version;model={...j.state,goal:100,point:Number.isInteger(j.state.point)&&j.state.point>=1&&j.state.point<=100?j.state.point:81}
  root.render(<App/>)
 }
 window.addEventListener('storage',e=>{
