@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f9f6"><meta name="robots" content="noindex,nofollow">
+<title>Genesis · SPiRE Foundations</title>
+<style>
+@font-face{font-family:DM;src:url(./dm-sans.woff2);font-display:swap}@font-face{font-family:Source;src:url(./source-serif-4.woff2);font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#f8f9f6;color:#1a302b;font:16px/1.55 DM,system-ui,sans-serif}main{max-width:890px;margin:auto;padding:24px 16px 56px}a{color:#175744}h1,h2,h3{font-family:Source,Georgia,serif;font-weight:500;line-height:1.2}h1{font-size:clamp(31px,6vw,48px);margin:10px 0}h2{font-size:27px;margin:8px 0}h3{font-size:21px;margin:6px 0}p{margin:8px 0;color:#53655e}.eyebrow,small{font-size:12px;color:#53655e}.eyebrow{text-transform:uppercase;letter-spacing:.13em}.panel{background:#fff;border:1px solid #dfe5df;border-radius:16px;padding:clamp(14px,3vw,26px);margin:16px 0}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.stat{padding:12px;border:1px solid #dfe5df;border-radius:10px}.stat b{display:block;font-size:clamp(19px,4vw,27px);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}button,input,select{font:inherit;color:#1a302b;min-height:44px}button,select,input{border:1px solid #cddbd2;border-radius:9px;padding:8px 12px;background:#f7f9f7}button{cursor:pointer}button.primary{background:#175744;color:white}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #2563eb;outline-offset:3px}input[type=number]{width:100%;max-width:200px}input[type=range]{width:100%;accent-color:#175744}label{display:block;font-size:14px;color:#53655e}.hint{background:#edf4ef;padding:13px;border-radius:10px;margin:12px 0;overflow-wrap:anywhere}.warn{background:#fff4df;color:#795000}.formula{font:500 clamp(19px,4vw,25px) Source,Georgia,serif;overflow-wrap:anywhere}.tokens{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0;min-height:34px}.token{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid #c5d8ca;border-radius:8px;background:#eaf3ed;font-size:13px}.token.missing{background:#f5e3e0;border-color:#c17b70;color:#9d3528}.token.extra{background:#fff1d8;border-color:#c89c4f;color:#795000}.coin{border-radius:50%;background:#edd2a0;border-color:#c68c42;color:#795000}.pouches{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:14px 0}.pouch{border:1px solid #dfe5df;border-radius:11px;text-align:center;padding:10px 5px}.pouch.changed{border:2px solid #c68c42;background:#fff9ec}.pouch strong{display:block;font-size:24px}.pouch .coins{display:grid;grid-template-columns:repeat(3,16px);gap:4px;justify-content:center;padding:12px 0}.pouch .coins i{width:16px;height:16px;background:#d9a94e;border-radius:50%;border:1px solid #ad7c2e}.pouch .coins i.empty{background:transparent;border:1px dashed #d5d8d1}.status{color:#175744;font-size:13px;font-weight:600}.entry{border-top:1px solid #e5e9e4;padding:14px 0}.entry h3{font:600 14px DM,system-ui;margin:0 0 6px;color:#175744}.entry p,.transcript{white-space:pre-wrap;overflow-wrap:anywhere;color:#283d35;font-size:14px;line-height:1.65}.entry[data-role=learner]{border-left:3px solid #c68c42;padding-left:12px}.filter{width:100%;max-width:400px}summary{cursor:pointer;font-weight:600;color:#175744;padding:8px 0}footer{font-size:12px;color:#53655e;margin-top:26px}[hidden]{display:none!important}
+</style>
+</head>
+<body><main>
+<div class="row between"><a href="./">← SPiRE Foundations</a><span class="eyebrow">Chapter 000 · Genesis</span></div>
+<h1>Genesis investigations</h1>
+<p>Conceptual discovery, mathematical evidence and interactive laboratories.</p>
+<section class="panel" id="loading" aria-live="polite"><p id="message">Opening your private Foundations archive…</p><a href="./">Return to Foundations / sign in</a></section>
+<div id="content" hidden>
+<section class="panel">
+<div class="row between"><span class="eyebrow" id="id"></span><span class="status" id="status"></span></div>
+<h2 id="title"></h2><p id="meta"></p>
+<div class="cols"><div class="stat"><small>Genesis resolved</small><b id="progress"></b></div><div class="stat"><small>Recorded learner turns</small><b id="turns"></b></div><div class="stat"><small>Next investigation</small><b id="next" style="font-size:18px"></b></div></div>
+<p><a id="drive" target="_blank" rel="noopener noreferrer">Open original private Drive archive</a></p>
+</section>
+<section class="panel">
+<div class="eyebrow">Laboratory 01 · Quantity versus identity</div><h2>The merchant's gate</h2>
+<p>Match one stone to every departing sheep, then compare returning sheep. Change the number returning or substitute a sheep without changing the total.</p>
+<div class="cols"><label>Morning flock <b id="morningN">6</b><input id="morning" type="range" min="1" max="20" value="6"></label><label>Evening flock <b id="eveningN">6</b><input id="evening" type="range" min="0" max="24" value="6"></label></div>
+<label><input type="checkbox" id="substitute" style="min-height:unset"> Substitute one returning sheep (same quantity)</label>
+<p><small>Morning stones · one per sheep</small></p><div class="tokens" id="stones"></div>
+<p><small>Evening sheep · identifiers distinguish individuals</small></p><div class="tokens" id="sheep"></div>
+<div class="hint" id="quantity" aria-live="polite"></div><p id="identity"></p>
+</section>
+<section class="panel">
+<div class="eyebrow">Laboratory 02 · Positional weights</div><h2>Zero-free base 9</h2>
+<p>Every occupied pouch contains 1–9 packets. The packet size is 1, 9, 81, 729, … coins.</p>
+<div class="row"><label for="n">Decimal total</label><input type="number" min="1" max="100000000" step="1" id="n" value="90"><button id="minus">−1 coin</button><button class="primary" id="plus">+1 coin</button></div>
+<div class="row" style="margin:10px 0" id="presets"></div>
+<div class="cols"><div class="stat"><small>Decimal</small><b id="decimal"></b></div><div class="stat"><small>Ordinary base 9</small><b id="ordinary"></b></div><div class="stat"><small>Bijective base 9</small><b id="bijective"></b></div></div>
+<div class="pouches" id="pouches"></div><div class="formula" id="sum"></div><div class="hint" id="carry" aria-live="polite"></div>
+<details><summary>Proof recall · tutor-supplied formalization</summary><p><b>Existence.</b> If r terminal digits reset from 9 to 1, the next digit increases by 1 (or a new digit is created). Net change: 9ʳ − 8(1 + 9 + … + 9ʳ⁻¹) = 1. Start at 1 and repeat.</p><p><b>Uniqueness.</b> If 9Q + a = 9P + b for a,b ∈ {1,…,9}, then 9(Q − P) = b − a. Since −8 ≤ b − a ≤ 8, the only possible multiple of 9 is 0. Thus a = b and Q = P. Repeat until the quotients vanish.</p><p><small>These formal proofs were supplied by the tutor; independent general proof mastery was not established.</small></p></details>
+</section>
+<section class="panel">
+<div class="eyebrow">Private evidence</div><h2>Full G01 dialogue</h2>
+<p>Preserved learner words, tutor interventions, proof record and audit. Original chat widgets are reconstructed above; the archival text retains its documented limitations.</p>
+<div class="row"><input id="search" class="filter" type="search" placeholder="Search transcript…" aria-label="Search transcript"><select id="role" aria-label="Filter speaker"><option value="all">All entries</option><option value="learner">Learner</option><option value="tutor">Tutor</option></select><small id="matches"></small></div>
+<details><summary>Archival scope and assessment</summary><div class="transcript" id="scope"></div></details>
+<div id="entries"></div>
+<details><summary>Post-session audit and source notes</summary><div class="transcript" id="audit"></div></details>
+</section>
+<footer>Private records are loaded using your existing account. This page is read-only; experimenting does not change Foundation progress or claim mastery. No learner transcript is stored in public website files.</footer>
+</div></main>
+<script type="module">
+import {load,session,deviceMode} from './src/storage.js';
+const $=id=>document.getElementById(id);
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=String(text);if(cls)e.className=cls;return e}
+function digits(n){const d=[];while(n>0){d.unshift((n-1)%9+1);n=Math.floor((n-1)/9)}return d}
+const max=100000000;let current=90;
+function draw(n,prev){
+ const d=digits(n),old=digits(prev).reverse();current=n;$('n').value=n;$('decimal').textContent=n.toLocaleString();$('ordinary').textContent=n.toString(9);$('bijective').textContent=d.join('');$('minus').disabled=n===1;$('plus').disabled=n===max;
+ const fragment=document.createDocumentFragment();d.forEach((v,i)=>{const k=d.length-1-i,w=9**k,changed=prev!==n&&old[k]!==v;const box=el('div',undefined,'pouch'+(changed?' changed':''));box.append(el('small','Weight '+w.toLocaleString()),el('strong',v));const coins=el('div',undefined,'coins');coins.setAttribute('aria-label',v+' of 9 packets');for(let j=0;j<9;j++)coins.append(el('i',undefined,j<v?'':'empty'));box.append(coins,el('small',(v*w).toLocaleString()+' coins'));fragment.append(box)});$('pouches').replaceChildren(fragment);
+ $('sum').textContent=d.map((v,i)=>v+' × '+(9**(d.length-1-i))).join(' + ')+' = '+n;
+ if(n===prev+1){let r=0;while(old[r]===9)r++;$('carry').textContent=r?'Carry through '+r+' pouch'+(r===1?'':'es')+': each full pouch resets to one packet; the next pouch gains one packet. Net change = +1.':'The first pouch gains one packet. Net change = +1.'}
+ else if(n===prev-1){$('carry').textContent='One coin removed. Highlighted pouches show the changed positions.'}
+ else $('carry').textContent='Try 9 → 10, 90 → 91 or 819 → 820 to observe cascading carries.';
+}
+$('minus').onclick=()=>draw(Math.max(1,current-1),current);$('plus').onclick=()=>draw(Math.min(max,current+1),current);$('n').onchange=()=>{const v=Number($('n').value);if(Number.isSafeInteger(v)&&v>=1&&v<=max)draw(v,current);else $('n').value=current};
+for(const n of [9,10,89,90,91,819,820]){const b=el('button',n);b.onclick=()=>draw(n,current);$('presets').append(b)}
+function flock(){
+ const m=Number($('morning').value),e=Number($('evening').value),sub=$('substitute').checked&&e>0;
+ $('morningN').textContent=m;$('eveningN').textContent=e;$('stones').replaceChildren();$('sheep').replaceChildren();
+ for(let i=1;i<=m;i++)$('stones').append(el('span',i,'token coin'+(i>e?' missing':'')));
+ for(let i=1;i<=e;i++)$('sheep').append(el('span',sub&&i===1?'X':i,'token'+(i>m||sub&&i===1?' extra':'')));
+ $('quantity').textContent=e===m?'Same quantity: no stones remain.':e<m?(m-e)+' fewer sheep; '+(m-e)+' unmatched stones remain.':(e-m)+' extra sheep; the original pile is exhausted.';
+ const missing=Math.max(0,m-e)+(sub?1:0),extra=Math.max(0,e-m)+(sub?1:0);
+ $('identity').textContent=missing||extra?'Identity record: '+missing+' original sheep absent, '+extra+' unfamiliar sheep present. Quantity comparison alone cannot identify substitutions.':'Identity record: every original sheep is present.';
+}
+for(const id of ['morning','evening','substitute'])$(id).oninput=flock;
+let entries=[];
+function transcript(t){
+ const start=t.indexOf('01 | Opening scenario'),end=t.lastIndexOf('POST-SESSION AUDIT AND SOURCE NOTES');if(start<0||end<start)throw Error('Archive format is unavailable.');
+ $('scope').textContent=t.slice(0,start).trim();$('audit').textContent=t.slice(end).trim();
+ entries=t.slice(start,end).split(/(?=^\d{2} \| (?:Learner|Tutor|Opening scenario))/m).filter(x=>x.trim()).map(x=>{const at=x.indexOf('\n'),label=x.slice(0,at),body=x.slice(at+1).trim();return{label,body,role:label.includes('| Learner')?'learner':'tutor'}});
+ render();
+}
+function render(){const q=$('search').value.toLowerCase().trim(),role=$('role').value,match=entries.filter(e=>(role==='all'||e.role===role)&&(!q||(e.label+' '+e.body).toLowerCase().includes(q)));$('matches').textContent=match.length+' / '+entries.length+' entries';const frag=document.createDocumentFragment();for(const e of match){const block=el('article',undefined,'entry');block.dataset.role=e.role;block.append(el('h3',e.label),el('p',e.body));frag.append(block)}$('entries').replaceChildren(frag)}
+$('search').oninput=render;$('role').onchange=render;
+async function open(){
+ if(deviceMode()||!session()?.user?.id){$('message').textContent='Sign in with your Chrono-Deck account to open your private Genesis evidence. Device-only mode cannot read cloud records.';return}
+ const owner=session().user.id;const row=await load(owner);if(session()?.user?.id!==owner||deviceMode())throw Error('Account changed. Reopen Foundations.');
+ const g=row?.archive?.genesis?.G01;if(!g||typeof g.transcript!=='string'){$('message').textContent='No G01 evidence has been saved for this account.';return}
+ $('id').textContent=g.id;$('status').textContent=g.status;$('title').textContent=g.title;$('meta').textContent=g.date+' · retrospective investigation';$('progress').textContent=Object.values(row.archive.genesis).filter(x=>x.status?.startsWith('Resolved')).length+' / 33';$('turns').textContent=g.learnerTurns;$('next').textContent=g.next;
+ const link=new URL(g.driveUrl);if(link.protocol==='https:'&&link.hostname==='docs.google.com'&&link.pathname.startsWith('/document/d/'))$('drive').href=link.href;else $('drive').hidden=true;
+ transcript(g.transcript);flock();draw(90,90);$('loading').hidden=true;$('content').hidden=false;
+ const protect=()=>{if(session()?.user?.id!==owner||deviceMode()){ $('content').hidden=true;$('entries').replaceChildren();$('scope').textContent='';$('audit').textContent='';entries=[];location.replace('./')}};
+ window.addEventListener('storage',protect);window.addEventListener('pageshow',protect);
+}
+open().catch(()=>{$('content').hidden=true;$('message').textContent='Private Genesis evidence could not be loaded. Return to Foundations and sign in again.'});
+</script></body></html>
