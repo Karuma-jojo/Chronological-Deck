@@ -7,6 +7,46 @@
 <style>
 @font-face{font-family:DM;src:url(./dm-sans.woff2);font-display:swap}@font-face{font-family:Source;src:url(./source-serif-4.woff2);font-display:swap}
 *{box-sizing:border-box}body{margin:0;background:#f8f9f6;color:#1a302b;font:16px/1.55 DM,system-ui,sans-serif}main{max-width:890px;margin:auto;padding:24px 16px 56px}a{color:#175744}h1,h2,h3{font-family:Source,Georgia,serif;font-weight:500;line-height:1.2}h1{font-size:clamp(31px,6vw,48px);margin:10px 0}h2{font-size:27px;margin:8px 0}h3{font-size:21px;margin:6px 0}p{margin:8px 0;color:#53655e}.eyebrow,small{font-size:12px;color:#53655e}.eyebrow{text-transform:uppercase;letter-spacing:.13em}.panel{background:#fff;border:1px solid #dfe5df;border-radius:16px;padding:clamp(14px,3vw,26px);margin:16px 0}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.stat{padding:12px;border:1px solid #dfe5df;border-radius:10px}.stat b{display:block;font-size:clamp(19px,4vw,27px);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}button,input,select{font:inherit;color:#1a302b;min-height:44px}button,select,input{border:1px solid #cddbd2;border-radius:9px;padding:8px 12px;background:#f7f9f7}button{cursor:pointer}button.primary{background:#175744;color:white}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #2563eb;outline-offset:3px}input[type=number]{width:100%;max-width:200px}input[type=range]{width:100%;accent-color:#175744}label{display:block;font-size:14px;color:#53655e}.hint{background:#edf4ef;padding:13px;border-radius:10px;margin:12px 0;overflow-wrap:anywhere}.warn{background:#fff4df;color:#795000}.formula{font:500 clamp(19px,4vw,25px) Source,Georgia,serif;overflow-wrap:anywhere}.tokens{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0;min-height:34px}.token{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid #c5d8ca;border-radius:8px;background:#eaf3ed;font-size:13px}.token.missing{background:#f5e3e0;border-color:#c17b70;color:#9d3528}.token.extra{background:#fff1d8;border-color:#c89c4f;color:#795000}.coin{border-radius:50%;background:#edd2a0;border-color:#c68c42;color:#795000}.pouches{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:14px 0}.pouch{border:1px solid #dfe5df;border-radius:11px;text-align:center;padding:10px 5px}.pouch.changed{border:2px solid #c68c42;background:#fff9ec}.pouch strong{display:block;font-size:24px}.pouch .coins{display:grid;grid-template-columns:repeat(3,16px);gap:4px;justify-content:center;padding:12px 0}.pouch .coins i{width:16px;height:16px;background:#d9a94e;border-radius:50%;border:1px solid #ad7c2e}.pouch .coins i.empty{background:transparent;border:1px dashed #d5d8d1}.status{color:#175744;font-size:13px;font-weight:600}.entry{border-top:1px solid #e5e9e4;padding:14px 0}.entry h3{font:600 14px DM,system-ui;margin:0 0 6px;color:#175744}.entry p,.transcript{white-space:pre-wrap;overflow-wrap:anywhere;color:#283d35;font-size:14px;line-height:1.65}.entry[data-role=learner]{border-left:3px solid #c68c42;padding-left:12px}.filter{width:100%;max-width:400px}summary{cursor:pointer;font-weight:600;color:#175744;padding:8px 0}footer{font-size:12px;color:#53655e;margin-top:26px}[hidden]{display:none!important}
+
+/* Visual casebook: scoped enhancements, existing archive/auth untouched. */
+body{background:radial-gradient(ellipse at top,#e0ede6,transparent 50%),#f4f6f2}
+main{max-width:1000px;padding-inline:clamp(12px,3vw,30px)}
+.panel{border-radius:22px;box-shadow:0 8px 28px #183a3010}
+.g2hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(125deg,#102b3c,#22534f);color:white;border:0;padding:clamp(24px,5vw,48px)}
+.g2hero:after{content:"∞";position:absolute;right:-30px;top:-85px;font:500 clamp(270px,60vw,520px)/1 Georgia,serif;color:#b6efcc15;z-index:-1;pointer-events:none}
+.g2hero h2{font-size:clamp(38px,8vw,66px);line-height:1.02;color:white;margin:12px 0}
+.g2hero p,.g2hero .eyebrow{color:#d3e4e1}.g2hero .eyebrow{color:#e6b969}
+.g2equation{font:500 clamp(21px,4.6vw,32px) Source,Georgia,serif;color:#b6efcc;margin:24px 0}
+.g2nav{display:flex;flex-wrap:wrap;gap:7px}.g2nav a{color:white;background:#ffffff15;border:1px solid #ffffff38;padding:8px 12px;border-radius:99px;font-size:12px;text-decoration:none}
+.g2nav a:hover{background:#ffffff30}
+.g2stage{scroll-margin-top:16px}.g2stage h2{font-size:clamp(25px,4vw,33px)}
+.g2stage .eyebrow{color:#147c73;font-weight:700}
+.g2visual{background:#f7faf8;border:1px solid #dce7e0;border-radius:16px;padding:clamp(10px,2vw,18px);margin-top:16px;overflow:hidden}
+.g2scroll{overflow-x:auto;max-width:100%}
+.g2caption{font-size:12px;color:#52665d}
+.g2tiles{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.g2tile{display:grid;place-items:center;aspect-ratio:1.1;border-radius:7px;border:1px solid #183a3020;font-size:clamp(10px,2.6vw,15px);font-weight:650;transition:opacity .15s,transform .15s}
+.g2tile.dim{opacity:.25}.g2tile.chosen{outline:2px solid #143f3a;outline-offset:1px;transform:scale(.92)}
+.g2pairs{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:6px;align-items:center;margin:6px 0;text-align:center}
+.g2paircell{background:#e6f2ec;border:1px solid #cbded5;border-radius:9px;padding:9px 5px;overflow-wrap:anywhere;font-size:13px;font-variant-numeric:tabular-nums}
+.g2paircell.right{background:#f5e9d5;border-color:#e7d2ad}.g2pairs.current .g2paircell{outline:2px solid #147c73;font-weight:bold}
+.g2arrow{color:#147c73;font-weight:bold}
+.g2digits{display:grid;grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:7px}
+.g2string{border:1px solid #cddfd7;background:white;border-radius:9px;padding:8px 3px;text-align:center;font:600 14px/1.4 ui-monospace,monospace}
+.g2string small{display:block;font:12px/1.4 DM,system-ui;color:#52665d}
+.g2split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2contrast{padding:15px;border-radius:14px;background:#133b48;color:white}.g2contrast p,.g2contrast small{color:#d5e8e5}.g2contrast h3{color:white}
+.g2diagtable{border-spacing:4px;margin:8px auto;text-align:center;font-variant-numeric:tabular-nums;width:max-content}
+.g2diagtable td,.g2diagtable th{min-width:27px;padding:7px 5px;border-radius:6px}.g2diagtable td{background:#edf2ef}
+.g2diagtable .diag{background:#f3cecb;color:#862d29;box-shadow:inset 0 0 0 1px #d39b97;font-weight:700}
+.g2diagtable .out{background:#bce9ce;color:#14533b;box-shadow:inset 0 0 0 1px #76b895;font-weight:700}
+.g2diagtable .muted{color:#78867f;background:#f6f8f6}.g2diagtable .rlabel{color:#456458;font-size:12px;white-space:nowrap}
+.g2notesgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.g2notecard{padding:15px;background:#f2f7f3;border:1px solid #d8e5dc;border-radius:14px}.g2notecard b{display:block;color:#12685b;margin-bottom:7px}.g2notecard p{color:#293e34;font-size:14px;margin:0}
+.entry{border-radius:12px;padding:15px;margin:10px 0;background:#f7f9f7;border:1px solid #e1e9e3}
+.entry[data-role=learner]{background:#fff8e9;border:1px solid #eadbbd;border-left:4px solid #c68c42}#entries .entry p{font-size:15px}
+@media(max-width:520px){.g2tiles{grid-template-columns:repeat(8,minmax(0,1fr))}.g2split{grid-template-columns:1fr}.g2diagtable td,.g2diagtable th{min-width:22px;padding:6px 3px}.g2digits{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.g2tile{transition:none}}
 </style>
 </head>
 <body><main>
@@ -40,23 +80,41 @@
 <div class="pouches" id="pouches"></div><div class="formula" id="sum"></div><div class="hint" id="carry" aria-live="polite"></div>
 <details><summary>Proof recall · tutor-supplied formalization</summary><p><b>Existence.</b> If r terminal digits reset from 9 to 1, the next digit increases by 1 (or a new digit is created). Net change: 9ʳ − 8(1 + 9 + … + 9ʳ⁻¹) = 1. Start at 1 and repeat.</p><p><b>Uniqueness.</b> If 9Q + a = 9P + b for a,b ∈ {1,…,9}, then 9(Q − P) = b − a. Since −8 ≤ b − a ≤ 8, the only possible multiple of 9 is 0. Thus a = b and Q = P. Repeat until the quotients vanish.</p><p><small>These formal proofs were supplied by the tutor; independent general proof mastery was not established.</small></p></details>
 </section>
-<section class="panel" data-investigation="G02" hidden>
-<div class="eyebrow">Laboratory · Learner's construction</div><h2>Matching natural numbers and rationals</h2>
+<section class="panel g2hero" data-investigation="G02" hidden>
+<div class="eyebrow">Genesis 002 / Visual casebook</div><h2>Infinity is not<br>one size.</h2>
+<p>From two endless cities to a number that escapes every list. Explore five visual experiments.</p><div class="g2equation">|ℕ| = |ℤ| = |ℚ| &lt; |ℝ|</div>
+<nav class="g2nav" aria-label="Jump to experiment"><a href="#g2-cities">01 Cities</a><a href="#g2-partition">02 Power partition</a><a href="#g2-rationals">03 Rational bridge</a><a href="#g2-diag">04 Diagonalisation</a><a href="#g2-strings">05 Binary strings</a><a href="#g2-pocket">Pocket notes</a><a href="#g2-evidence">Dialogue</a></nav></section>
+<section class="panel g2stage" id="g2-cities" data-investigation="G02" hidden>
+<div class="eyebrow">01 / The opening paradox</div><h2>Two infinite cities</h2><p>Every house in the Royal City has exactly one partner in the Eastern City: n ↔ 2n. Labels and spacing do not determine population.</p>
+<div class="row"><label>Houses in view <input id="g2cityCount" type="range" min="3" max="12" value="6"></label><button id="g2cityToggle">Show odd houses left outside</button></div>
+<div class="g2visual"><div id="g2city" class="g2scroll"></div><p id="g2cityNote" class="g2caption"></p></div></section>
+<section class="panel g2stage" id="g2-partition" data-investigation="G02" hidden>
+<div class="eyebrow">02 / The power partition</div><h2>Divide infinity into infinitely many infinities</h2><p>Take every power of 2, then repeat with the smallest unused integer. Each colour shows a power row. The first row also owns 1.</p>
+<div class="row"><label>Numbers in view <input id="g2partMax" type="range" min="24" max="120" step="12" value="72"></label><label>Highlight a base <select id="g2partBase"></select></label></div>
+<div class="g2visual"><div id="g2partGrid" class="g2tiles"></div><p id="g2partNote" class="g2caption"></p></div>
+<details><summary>Why no overlap?</summary><p>If two powers coincide, their bases are powers of a common integer (by unique prime factorisation). The greedy rule cannot select both: the smaller common base is either selected or already belongs to an earlier row. All primes provide bases, so the process never runs out of rows. The smallest-uncovered rule eventually covers every integer.</p></details></section>
+<section class="panel g2stage" id="g2-rationals" data-investigation="G02" hidden>
+<div class="eyebrow">03 / The rational bridge</div><h2>Matching natural numbers and rationals</h2>
 <p>Choose a row and an element position to explore your correspondence. Bases are the successive smallest integers not previously generated as powers. Rational rows alternate positive and negative reduced fractions, with zero included only in the first row.</p>
 <div class="cols"><label>Row number <input type="number" id="g2row" min="1" max="30" step="1" value="3"></label><label>Element position <input type="number" id="g2pos" min="1" max="30" step="1" value="4"></label></div>
-<div class="cols" id="g2pair"></div><div class="hint" id="g2note"></div>
+<div class="cols" id="g2pair"></div><div class="g2visual" id="g2pairPreview"></div><div class="hint" id="g2note"></div>
 <p><small>Finite interactive preview of the infinite construction; the proof is documented below.</small></p>
 </section>
-<section class="panel" data-investigation="G02" hidden>
-<div class="eyebrow">Pocket Math Notes</div><h2>Infinity, in plain English</h2><div id="g2notes" class="transcript"></div>
-</section>
-<section class="panel" data-investigation="G02" hidden>
-<div class="eyebrow">Laboratory · Diagonalisation</div><h2>Every proposed list misses a sequence</h2>
-<p>Each row is the displayed prefix of a binary sequence. Flip the diagonal digit to construct a new sequence that differs from each corresponding row. This is a finite preview, not an exhaustive list.</p>
-<div class="row"><button id="g2shuffle" class="primary">Another proposed list</button><label>Rows ruled out <input id="g2steps" type="range" min="0" max="8" value="8"></label></div>
-<div id="g2diagonal" style="overflow:auto"></div><div class="hint" id="g2diagNote" aria-live="polite"></div>
-</section>
-<section class="panel">
+<section class="panel g2stage" id="g2-diag" data-investigation="G02" hidden>
+<div class="eyebrow">04 / The impossible list</div><h2>Build a sequence that escapes every list</h2>
+<p>Change the nth digit of the nth row. Every new digit rules out one entry; no later choice undoes it.</p>
+<div class="row"><label>Alphabet <select id="g2diagMode"><option value="decimal">Decimal digits</option><option value="binary">Binary symbols</option></select></label><button id="g2shuffle">Another proposed list</button></div>
+<div class="row"><button id="g2reset">Reset</button><button class="primary" id="g2step">Rule out next entry</button><label>Entries ruled out <input id="g2steps" type="range" min="0" max="8" value="8"></label></div>
+<div class="g2visual"><div id="g2diagonal" class="g2scroll"></div><p class="g2caption"><span style="color:#862d29">Red: original diagonal</span> · <span style="color:#14533b">Green: replacement</span></p></div>
+<div id="g2diagNote" class="hint" aria-live="polite"></div><p class="g2caption">Finite preview: the rule extends to all positive integers. For decimals choose 1 unless the original digit is 1, then choose 2. For binary sequences flip 0 ↔ 1.</p></section>
+<section class="panel g2stage" id="g2-strings" data-investigation="G02" hidden>
+<div class="eyebrow">05 / Same alphabet, different infinities</div><h2>Finite strings vs infinite sequences</h2><p>List all finite strings by length. Every finite string is eventually reached. Infinite strings have no finite length; diagonalisation proves that no list covers them all.</p>
+<div class="row"><label>String length <input id="g2strLen" type="range" min="1" max="6" value="3"></label><label><input type="checkbox" id="g2empty" style="min-height:unset"> Include the empty string first</label></div>
+<div class="cols"><div class="stat"><small>Strings of this length</small><b id="g2strCount"></b></div><div class="stat"><small>Natural-number positions</small><b id="g2strRange"></b></div></div>
+<div class="g2visual"><div id="g2strings" class="g2digits"></div><p class="g2caption">Every tile shows the binary string and its unique natural-number index.</p></div>
+<div class="g2split" style="margin-top:12px"><div class="g2contrast"><small>Countably infinite</small><h3>0, 1, 00, 01, …</h3><p>Each string eventually ends.</p></div><div class="g2contrast"><small>Uncountable</small><h3>010110…</h3><p>Each sequence continues forever; a diagonal mismatch defeats any list.</p></div></div></section>
+<section class="panel g2stage" id="g2-pocket" data-investigation="G02" hidden><div class="eyebrow">Pocket Math Notes</div><h2>Infinity, in plain English</h2><div id="g2notes" class="g2notesgrid"></div></section>
+<section class="panel" id="g2-evidence">
 <div class="eyebrow">Private evidence</div><h2 id="dialogueTitle">Investigation dialogue</h2>
 <p id="dialogueScope"></p>
 <div class="row"><input id="search" class="filter" type="search" placeholder="Search transcript…" aria-label="Search transcript"><select id="role" aria-label="Filter speaker"><option value="all">All entries</option><option value="learner">Learner</option><option value="tutor">Tutor</option></select><small id="matches"></small></div>
@@ -93,31 +151,82 @@ function flock(){
 }
 for(const id of ['morning','evening','substitute'])$(id).oninput=flock;
 function gcd(a,b){while(b){const t=a%b;a=b;b=t}return a}
+function powerPartition(limit){
+ const owners=new Map([[1,2]]),bases=[];
+ for(let x=2;x<=limit;x++){if(owners.has(x))continue;bases.push(x);for(let p=x;p<=limit;p*=x){if(owners.has(p))throw Error('Unexpected power overlap');owners.set(p,x)}}
+ return {owners,bases};
+}
+function g2part(){
+ const limit=Number($('g2partMax').value),select=$('g2partBase'),prior=select.value,{owners,bases}=powerPartition(limit);
+ select.replaceChildren(el('option','All rows'));select.firstChild.value='';
+ for(const b of bases){const o=el('option','Base '+b);o.value=b;select.append(o)}
+ select.value=bases.includes(Number(prior))?prior:'';
+ const chosen=Number(select.value),grid=$('g2partGrid');grid.replaceChildren();
+ for(let n=1;n<=limit;n++){const b=owners.get(n),t=el('div',n,'g2tile'+(chosen?(b===chosen?' chosen':' dim'):''));t.style.background='hsl('+((b*137.508+110)%360)+' 55% 82%)';t.title=n+' belongs to base '+b;t.setAttribute('aria-label',t.title);grid.append(t)}
+ $('g2partNote').textContent=chosen?'Base '+chosen+' owns '+Array.from(owners).filter(([,b])=>b===chosen).map(([n])=>n).sort((a,b)=>a-b).join(', ')+' in this window. Its powers continue forever.':limit+' consecutive numbers shown; '+bases.length+' distinct bases encountered. Every number belongs to exactly one row.';
+}
+$('g2partMax').oninput=g2part;$('g2partBase').onchange=g2part;
+let cityOdds=false;
+function g2city(){
+ const n=Number($('g2cityCount').value),w=Math.max(340,n*54+30),h=cityOdds?222:154,ns='http://www.w3.org/2000/svg';
+ const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.style.width=w+'px';svg.style.maxWidth='none';svg.setAttribute('role','img');svg.setAttribute('aria-label','Natural numbers paired one-to-one with even numbers');
+ function add(tag,attrs,text){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(text!==undefined)e.textContent=text;svg.append(e)}
+ add('text',{x:8,y:16,fill:'#48655e','font-size':12},'Royal City · natural numbers');
+ add('text',{x:8,y:103,fill:'#48655e','font-size':12},'Eastern City · even numbers');
+ for(let i=1;i<=n;i++){const x=8+(i-1)*54,c=x+21;add('path',{d:'M'+c+' 58 V83 M'+(c-4)+' 78 l4 5 4 -5',stroke:'#147c73','stroke-width':1.5,fill:'none'});
+ for(const [y,v,fill,stroke] of [[24,i,'#e6f2ec','#87b8a5'],[111,2*i,'#f5e9d5','#c8a96e']]){add('rect',{x,y,width:42,height:33,rx:8,fill,stroke});add('text',{x:c,y:y+22,'text-anchor':'middle','font-size':14,fill:'#183b35'},v)}
+ if(cityOdds){add('rect',{x,y:181,width:42,height:30,rx:7,fill:'#f3cecb',stroke:'#d39b97'});add('text',{x:c,y:201,'text-anchor':'middle','font-size':13,fill:'#862d29'},2*i-1)}}
+ if(cityOdds)add('text',{x:8,y:174,'font-size':12,fill:'#862d29'},'Odd numbers outside the even subset');
+ add('text',{x:w-15,y:48,'font-size':16,fill:'#48655e'},'…');add('text',{x:w-15,y:135,'font-size':16,fill:'#48655e'},'…');
+ $('g2city').replaceChildren(svg);$('g2cityToggle').textContent=cityOdds?'Hide odd houses':'Show odd houses left outside';$('g2cityNote').textContent=cityOdds?'Infinitely many odd labels remain outside the even subset, yet every natural number has one even partner.':'Every arrow pairs one natural number with one even number. Continue indefinitely.';
+}
+$('g2cityCount').oninput=g2city;$('g2cityToggle').onclick=()=>{cityOdds=!cityOdds;g2city()};
+function g2strings(){
+ const d=Number($('g2strLen').value),empty=$('g2empty').checked?1:0,count=2**d,start=count-1+empty;
+ $('g2strCount').textContent=count;$('g2strRange').textContent=start+'–'+(start+count-1);
+ const grid=$('g2strings');grid.replaceChildren();
+ for(let i=0;i<count;i++){const tile=el('div',i.toString(2).padStart(d,'0'),'g2string');tile.append(el('small','↔ '+(start+i)));grid.append(tile)}
+}
+$('g2strLen').oninput=g2strings;$('g2empty').onchange=g2strings;
+function g2notes(text){
+ const root=$('g2notes');root.replaceChildren();
+ for(const line of text.split('\n').filter(Boolean)){const at=line.indexOf(':'),card=el('div',undefined,'g2notecard');if(at>=0)card.append(el('b',line.slice(0,at)),el('p',line.slice(at+1).trim()));else card.append(el('p',line));root.append(card)}
+}
 function g2draw(){
  const row=Number($('g2row').value),pos=Number($('g2pos').value);
- if(!Number.isInteger(row)||row<1||row>30||!Number.isInteger(pos)||pos<1||pos>30){$('g2note').textContent='Choose whole numbers between 1 and 30.';$('g2pair').replaceChildren();return}
+ if(!Number.isInteger(row)||row<1||row>30||!Number.isInteger(pos)||pos<1||pos>30){$('g2note').textContent='Choose whole numbers between 1 and 30.';$('g2pair').replaceChildren();$('g2pairPreview').replaceChildren();return}
  const bases=[],covered=new Set();
  for(let x=2;bases.length<row;x++){if(covered.has(x))continue;bases.push(x);for(let y=x;y<=10000;y*=x)covered.add(y)}
  const base=bases[row-1],q=Math.ceil(row/2),sign=row%2?1:-1;
- const natural=BigInt(base)**BigInt(row===1?pos-1:pos);
- let p=0;
- if(row===1)p=pos-1;else{let k=0;while(k<pos){p++;if(gcd(p,q)===1)k++}}
- const rational=q===1?String(sign*p):String(sign*p)+'/'+q;
+ function partners(k){const natural=BigInt(base)**BigInt(row===1?k-1:k);let p=0;if(row===1)p=k-1;else{let seen=0;while(seen<k){p++;if(gcd(p,q)===1)seen++}}return [natural.toString(),q===1?String(sign*p):String(sign*p)+'/'+q]}
+ const [natural,rational]=partners(pos);
+ const preview=$('g2pairPreview');preview.replaceChildren();
+ const heading=el('div',undefined,'g2pairs');heading.append(el('b','A'+row),el('span','↔','g2arrow'),el('b','B'+(sign*q)));preview.append(heading);
+ const first=Math.max(1,Math.min(26,pos-2));
+ for(let k=first;k<first+5;k++){const [a,b]=partners(k),line=el('div',undefined,'g2pairs'+(k===pos?' current':''));line.append(el('div',a,'g2paircell'),el('span','↔','g2arrow'),el('div',b,'g2paircell right'));preview.append(line)}
+ preview.append(el('p','… both rows continue indefinitely','g2caption'));
  const items=[['Natural-number partner',natural.toString()],['Rational-number partner',rational]];
  $('g2pair').replaceChildren(...items.map(([label,value])=>{const b=el('div',undefined,'stat');b.append(el('small',label),el('b',value));return b}));
  $('g2note').textContent='Row A'+row+' uses base '+base+'; paired with B'+(sign*q)+'. Position '+pos+' in both rows. '+(row===1?'First row begins with 2⁰=1 and 0/1.':'Numerators are tested in increasing absolute value, skipping common prime factors with the denominator.');
 }
 $('g2row').oninput=g2draw;$('g2pos').oninput=g2draw;
-let diagRows=Array.from({length:8},()=>Array.from({length:8},()=>Math.random()<.5?0:1));
+let diagRows=[];
+function newDiag(){const base=$('g2diagMode').value==='binary'?2:10;diagRows=Array.from({length:8},()=>Array.from({length:8},()=>Math.floor(Math.random()*base)))}
 function g2diagonal(){
- const n=Number($('g2steps').value),out=$('g2diagonal'),table=el('table');
- table.style.cssText='border-spacing:4px;margin:8px auto;text-align:center;font-variant-numeric:tabular-nums';
- const makeRow=(label,values,idx)=>{const tr=el('tr');tr.append(el('th',label));values.forEach((v,j)=>{const td=el('td',v);td.style.cssText='min-width:25px;padding:5px;border-radius:5px;background:#f0f3f0';if(idx===j&&j<n)td.style.background='#f5e3e0';if(idx===-1&&j<n)td.style.background='#cce8d5';tr.append(td)});tr.append(el('td','…'));return tr};
- diagRows.forEach((r,i)=>table.append(makeRow('s'+(i+1),r,i)));
- table.append(makeRow('New',diagRows.map((r,i)=>i<n?1-r[i]:'?'),-1));out.replaceChildren(table);
- $('g2diagNote').textContent=n+' of 8 displayed entries ruled out. The nth output symbol differs from the nth symbol of the nth row. The rule extends to every positive integer.';
+ if(!diagRows.length)newDiag();
+ const n=Number($('g2steps').value),binary=$('g2diagMode').value==='binary',out=$('g2diagonal'),table=el('table',undefined,'g2diagtable');
+ const header=el('tr');header.append(el('th','Position','rlabel'));for(let i=1;i<=8;i++)header.append(el('th',i,'rlabel'));header.append(el('th',''));table.append(header);
+ const replacement=(r,i)=>binary?1-r[i]:r[i]===1?2:1;
+ const makeRow=(label,values,idx)=>{const tr=el('tr');tr.append(el('th',label,'rlabel'));values.forEach((v,j)=>{const td=el('td',v,idx===j&&j<n?'diag':idx===-1?j<n?'out':'muted':'');tr.append(td)});tr.append(el('td','…','muted'));return tr};
+ diagRows.forEach((r,i)=>table.append(makeRow((binary?'s':'r')+(i+1)+(binary?'':' · 0.'),r,i)));
+ table.append(makeRow(binary?'New':'New · 0.',diagRows.map((r,i)=>i<n?replacement(r,i):'?'),-1));out.replaceChildren(table);
+ $('g2step').disabled=n===8;
+ $('g2diagNote').textContent=n===0?'Press Rule out next entry to choose the first replacement.':n+' / 8 displayed entries ruled out. At position '+n+', '+diagRows[n-1][n-1]+' becomes '+replacement(diagRows[n-1],n-1)+'. '+(n===8?'All displayed entries excluded; the rule works for every index in an infinite list.':'Earlier mismatches stay fixed.');
 }
-$('g2steps').oninput=g2diagonal;$('g2shuffle').onclick=()=>{diagRows=Array.from({length:8},()=>Array.from({length:8},()=>Math.random()<.5?0:1));$('g2steps').value=8;g2diagonal()};
+$('g2steps').oninput=g2diagonal;$('g2shuffle').onclick=()=>{newDiag();$('g2steps').value=0;g2diagonal()};
+$('g2diagMode').onchange=()=>{newDiag();$('g2steps').value=0;g2diagonal()};
+$('g2reset').onclick=()=>{$('g2steps').value=0;g2diagonal()};
+$('g2step').onclick=()=>{$('g2steps').value=Math.min(8,Number($('g2steps').value)+1);g2diagonal()};
 let entries=[];
 function transcript(t){
  const start=t.indexOf('01 | Opening scenario'),end=t.lastIndexOf('POST-SESSION AUDIT AND SOURCE NOTES');if(start<0||end<start)throw Error('Archive format is unavailable.');
@@ -140,7 +249,7 @@ async function open(){
  for(const section of document.querySelectorAll('[data-investigation]'))section.hidden=section.dataset.investigation!==g.id;
  $('dialogueTitle').textContent=g.id+' dialogue and evidence';
  $('dialogueScope').textContent=g.id==='G02'?'Learner replies are preserved verbatim from available context; tutor interventions are editorial summaries. The audit distinguishes learner discoveries from supplied formal proof.':'Preserved learner words, tutor interventions, proof record and audit. Original chat widgets are reconstructed above; the archival text retains its documented limitations.';
- $('search').value='';$('role').value='all';transcript(g.transcript);if(g.id==='G01'){flock();draw(90,90)}if(g.id==='G02'){$('g2notes').textContent=g.notes||'Notes not yet saved.';g2draw();g2diagonal();}
+ $('search').value='';$('role').value='all';transcript(g.transcript);if(g.id==='G01'){flock();draw(90,90)}if(g.id==='G02'){g2notes(g.notes||'Notes not yet saved.');g2city();g2part();g2draw();g2diagonal();g2strings();}
  }
  select.onchange=()=>{show(select.value);history.replaceState(null,'','?id='+encodeURIComponent(select.value))};
  show(new URLSearchParams(location.search).get('id')||records[records.length-1].id);$('loading').hidden=true;$('content').hidden=false;
