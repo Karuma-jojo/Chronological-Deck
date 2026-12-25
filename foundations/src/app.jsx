@@ -71,7 +71,7 @@ function Dashboard({m,show,sync,practice,source}){
  <div className="between pageTitle"><h1>Dashboard</h1><div className="inline"><Sync sync={sync}/><button onClick={()=>show('saves')}><Bookmark/>Save points<ChevronDown size={15}/></button></div></div>
  <section className="hero"><Mountains/><div className="heroText"><div className="eyebrow"><span className="dash"/>{'Current save point'}</div>
  <h2>Foundation {n}</h2><p>{n>70?topic(n)+' · ':''}{getTitle(n)}</p>
- <div className="inline"><button className="primary" onClick={()=>practice(n)}><Play size={17}/>{l.status==='Upcoming'?'Start practice':'Continue practice'}</button><button className="soft" onClick={()=>go('foundations')}><Layers/>Browse Foundations</button></div></div></section>
+ <div className="inline"><button className="primary" onClick={()=>practice(n)}><Play size={17}/>{l.status==='Upcoming'?'Start practice':'Continue practice'}</button><button className="soft" onClick={()=>go('foundations')}><Layers/>Browse Foundations</button><a className="soft" href="./genesis.html" style={{display:'inline-flex',alignItems:'center',gap:6,padding:'9px 12px',borderRadius:9,textDecoration:'none'}}><BookOpen size={17}/>Genesis investigations</a></div></div></section>
  <div className="grid">
  <section className="panel progress"><div className="between"><h3><ChartNoAxesColumn/>Foundation progress</h3><button className="icon" aria-label="Edit progress target" onClick={()=>show('settings')}><SlidersHorizontal size={17}/></button></div>
  <div className="score"><b>{r}</b><span>/ {m.goal}</span><small>resolved</small><div className="goal">Chapter target <strong>100</strong></div></div>
