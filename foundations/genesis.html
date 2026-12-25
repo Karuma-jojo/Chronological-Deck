@@ -47,6 +47,15 @@
 <div class="cols" id="g2pair"></div><div class="hint" id="g2note"></div>
 <p><small>Finite interactive preview of the infinite construction; the proof is documented below.</small></p>
 </section>
+<section class="panel" data-investigation="G02" hidden>
+<div class="eyebrow">Pocket Math Notes</div><h2>Infinity, in plain English</h2><div id="g2notes" class="transcript"></div>
+</section>
+<section class="panel" data-investigation="G02" hidden>
+<div class="eyebrow">Laboratory · Diagonalisation</div><h2>Every proposed list misses a sequence</h2>
+<p>Each row is the displayed prefix of a binary sequence. Flip the diagonal digit to construct a new sequence that differs from each corresponding row. This is a finite preview, not an exhaustive list.</p>
+<div class="row"><button id="g2shuffle" class="primary">Another proposed list</button><label>Rows ruled out <input id="g2steps" type="range" min="0" max="8" value="8"></label></div>
+<div id="g2diagonal" style="overflow:auto"></div><div class="hint" id="g2diagNote" aria-live="polite"></div>
+</section>
 <section class="panel">
 <div class="eyebrow">Private evidence</div><h2 id="dialogueTitle">Investigation dialogue</h2>
 <p id="dialogueScope"></p>
@@ -99,11 +108,21 @@ function g2draw(){
  $('g2note').textContent='Row A'+row+' uses base '+base+'; paired with B'+(sign*q)+'. Position '+pos+' in both rows. '+(row===1?'First row begins with 2⁰=1 and 0/1.':'Numerators are tested in increasing absolute value, skipping common prime factors with the denominator.');
 }
 $('g2row').oninput=g2draw;$('g2pos').oninput=g2draw;
+let diagRows=Array.from({length:8},()=>Array.from({length:8},()=>Math.random()<.5?0:1));
+function g2diagonal(){
+ const n=Number($('g2steps').value),out=$('g2diagonal'),table=el('table');
+ table.style.cssText='border-spacing:4px;margin:8px auto;text-align:center;font-variant-numeric:tabular-nums';
+ const makeRow=(label,values,idx)=>{const tr=el('tr');tr.append(el('th',label));values.forEach((v,j)=>{const td=el('td',v);td.style.cssText='min-width:25px;padding:5px;border-radius:5px;background:#f0f3f0';if(idx===j&&j<n)td.style.background='#f5e3e0';if(idx===-1&&j<n)td.style.background='#cce8d5';tr.append(td)});tr.append(el('td','…'));return tr};
+ diagRows.forEach((r,i)=>table.append(makeRow('s'+(i+1),r,i)));
+ table.append(makeRow('New',diagRows.map((r,i)=>i<n?1-r[i]:'?'),-1));out.replaceChildren(table);
+ $('g2diagNote').textContent=n+' of 8 displayed entries ruled out. The nth output symbol differs from the nth symbol of the nth row. The rule extends to every positive integer.';
+}
+$('g2steps').oninput=g2diagonal;$('g2shuffle').onclick=()=>{diagRows=Array.from({length:8},()=>Array.from({length:8},()=>Math.random()<.5?0:1));$('g2steps').value=8;g2diagonal()};
 let entries=[];
 function transcript(t){
  const start=t.indexOf('01 | Opening scenario'),end=t.lastIndexOf('POST-SESSION AUDIT AND SOURCE NOTES');if(start<0||end<start)throw Error('Archive format is unavailable.');
  $('scope').textContent=t.slice(0,start).trim();$('audit').textContent=t.slice(end).trim();
- entries=t.slice(start,end).split(/(?=^\d{2} \| (?:Learner|Tutor|Opening scenario))/m).filter(x=>x.trim()).map(x=>{const at=x.indexOf('\n'),label=x.slice(0,at),body=x.slice(at+1).trim();return{label,body,role:label.includes('| Learner')?'learner':'tutor'}});
+ entries=t.slice(start,end).split(/(?=^\d{2,} \| (?:Learner|Tutor|Opening scenario))/m).filter(x=>x.trim()).map(x=>{const at=x.indexOf('\n'),label=x.slice(0,at),body=x.slice(at+1).trim();return{label,body,role:label.includes('| Learner')?'learner':'tutor'}});
  render();
 }
 function render(){const q=$('search').value.toLowerCase().trim(),role=$('role').value,match=entries.filter(e=>(role==='all'||e.role===role)&&(!q||(e.label+' '+e.body).toLowerCase().includes(q)));$('matches').textContent=match.length+' / '+entries.length+' entries';const frag=document.createDocumentFragment();for(const e of match){const block=el('article',undefined,'entry');block.dataset.role=e.role;block.append(el('h3',e.label),el('p',e.body));frag.append(block)}$('entries').replaceChildren(frag)}
@@ -121,11 +140,11 @@ async function open(){
  for(const section of document.querySelectorAll('[data-investigation]'))section.hidden=section.dataset.investigation!==g.id;
  $('dialogueTitle').textContent=g.id+' dialogue and evidence';
  $('dialogueScope').textContent=g.id==='G02'?'Learner replies are preserved verbatim from available context; tutor interventions are editorial summaries. The audit distinguishes learner discoveries from supplied formal proof.':'Preserved learner words, tutor interventions, proof record and audit. Original chat widgets are reconstructed above; the archival text retains its documented limitations.';
- $('search').value='';$('role').value='all';transcript(g.transcript);if(g.id==='G01'){flock();draw(90,90)}if(g.id==='G02')g2draw();
+ $('search').value='';$('role').value='all';transcript(g.transcript);if(g.id==='G01'){flock();draw(90,90)}if(g.id==='G02'){$('g2notes').textContent=g.notes||'Notes not yet saved.';g2draw();g2diagonal();}
  }
  select.onchange=()=>{show(select.value);history.replaceState(null,'','?id='+encodeURIComponent(select.value))};
  show(new URLSearchParams(location.search).get('id')||records[records.length-1].id);$('loading').hidden=true;$('content').hidden=false;
- const protect=()=>{if(session()?.user?.id!==owner||deviceMode()){ $('content').hidden=true;$('entries').replaceChildren();$('scope').textContent='';$('audit').textContent='';entries=[];location.replace('./')}};
+ const protect=()=>{if(session()?.user?.id!==owner||deviceMode()){ $('content').hidden=true;$('entries').replaceChildren();$('scope').textContent='';$('audit').textContent='';$('g2notes').textContent='';entries=[];location.replace('./')}};
  window.addEventListener('storage',protect);window.addEventListener('pageshow',protect);
 }
 open().catch(()=>{$('content').hidden=true;$('message').textContent='Private Genesis evidence could not be loaded. Return to Foundations and sign in again.'});
