@@ -74,6 +74,13 @@ main{max-width:1000px;padding-inline:clamp(12px,3vw,30px)}
 .g3original{margin-top:9px;border-top:1px solid #d4e0d7;padding-top:5px}
 .g3original summary{font-size:13px}.g3original p{padding:10px;border-radius:10px;background:white;border:1px solid #d8e3db}
 .g3source{font-size:14px;overflow-wrap:anywhere}
+
+/* Compact, deliberately separated return-to-chapter-menu shortcut. */
+#genesis-menu-up{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;min-height:44px;padding:0 9px;border:1px solid #b9cec2;border-radius:10px;background:#fff;color:#175744;font-size:12px;line-height:1;box-shadow:0 3px 12px #183a301a}
+#genesis-menu-up[hidden]{display:none!important}
+#genesis-menu-up:hover{background:#edf4ef}
+#genesis-menu-up:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+#genesis-menu-up .up-arrow{font-size:15px;line-height:1}
 </style>
 </head>
 <body><main>
@@ -228,6 +235,7 @@ main{max-width:1000px;padding-inline:clamp(12px,3vw,30px)}
 <div id="entries"></div>
 <details><summary>Post-session audit and source notes</summary><div class="transcript" id="audit"></div></details>
 </section>
+<button type="button" id="genesis-menu-up" hidden aria-label="Back to chapter menu" title="Back to chapter menu"><span class="up-arrow" aria-hidden="true">↑</span><span>Menu</span></button>
 <footer>Private records are loaded using your existing account. This page is read-only; experimenting does not change Foundation progress or claim mastery. No learner transcript is stored in public website files.</footer>
 </div></main>
 <script type="module">
@@ -407,6 +415,34 @@ function transcript(t){
 }
 function render(){const q=$('search').value.toLowerCase().trim(),role=$('role').value,match=entries.filter(e=>(role==='all'||e.role===role)&&(!q||(e.label+' '+e.body).toLowerCase().includes(q)));$('matches').textContent=match.length+' / '+entries.length+' entries';const frag=document.createDocumentFragment();for(const e of match){const block=el('article',undefined,'entry');block.dataset.role=e.role;const marker='Original tutor text (verbatim excerpts;';const cut=e.body.indexOf(marker);block.append(el('h3',e.label),el('p',cut<0?e.body:e.body.slice(0,cut).trim()));if(cut>=0){const details=el('details',undefined,'g3original');const line=e.body.indexOf('\n',cut);details.append(el('summary','Original tutor wording (excerpt)'),el('p',line<0?e.body.slice(cut):e.body.slice(line+1)));block.append(details)}frag.append(block)}$('entries').replaceChildren(frag)}
 $('search').oninput=render;$('role').onchange=render;
+
+let genesisMenuTarget=null,genesisMenuFrame=0;
+function genesisMenuShouldShow(menuBottom,contentHidden,editing){return !contentHidden&&!editing&&menuBottom < -24}
+function genesisMenuUpdate(){
+ const active=document.activeElement,editing=!!active?.matches('textarea,input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),[contenteditable="true"]');
+ const button=$('genesis-menu-up');
+ button.hidden=!genesisMenuTarget||!genesisMenuShouldShow(genesisMenuTarget.getBoundingClientRect().bottom,$('content').hidden,editing);
+}
+function genesisMenuSchedule(){if(!genesisMenuFrame)genesisMenuFrame=requestAnimationFrame(()=>{genesisMenuFrame=0;genesisMenuUpdate()})}
+function genesisMenuSelect(id){
+ genesisMenuTarget=id==='G01'?$('investigation').closest('.panel'):document.querySelector('.g2hero[data-investigation="'+(id==='G02'?'G02':'G03')+'"] .g2nav');
+ if(!genesisMenuTarget||genesisMenuTarget.closest('[hidden]'))genesisMenuTarget=$('investigation').closest('.panel');
+ genesisMenuSchedule();
+}
+$('genesis-menu-up').onclick=()=>{
+ if(!genesisMenuTarget||$('content').hidden)return;
+ genesisMenuTarget.setAttribute('tabindex','-1');
+ genesisMenuTarget.focus({preventScroll:true});
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const top=Math.max(0,window.scrollY+genesisMenuTarget.getBoundingClientRect().top-18);
+ window.scrollTo({top,behavior:reduced?'instant':'smooth'});
+ genesisMenuSchedule();
+};
+window.addEventListener('scroll',genesisMenuSchedule,{passive:true});
+window.addEventListener('resize',genesisMenuSchedule,{passive:true});
+window.addEventListener('pageshow',genesisMenuSchedule);
+document.addEventListener('focusin',genesisMenuSchedule);
+document.addEventListener('focusout',genesisMenuSchedule);
 async function open(){
  if(deviceMode()||!session()?.user?.id){$('message').textContent='Sign in with your Chrono-Deck account to open your private Genesis evidence. Device-only mode cannot read cloud records.';return}
  const owner=session().user.id;const row=await load(owner);if(session()?.user?.id!==owner||deviceMode())throw Error('Account changed. Reopen Foundations.');
@@ -418,12 +454,13 @@ async function open(){
  $('id').textContent=g.id;$('status').textContent=g.status;$('title').textContent=g.title;$('meta').textContent=g.date+' · retrospective investigation';$('progress').textContent=records.filter(x=>x.status?.startsWith('Resolved')).length+' / 33';$('turns').textContent=g.learnerTurns;$('next').textContent=g.next;
  const anchor=$('drive');anchor.hidden=true;anchor.removeAttribute('href');if(g.driveUrl){try{const link=new URL(g.driveUrl);if(link.protocol==='https:'&&link.hostname==='docs.google.com'&&link.pathname.startsWith('/document/d/')){anchor.href=link.href;anchor.hidden=false}}catch{}}
  for(const section of document.querySelectorAll('[data-investigation]'))section.hidden=section.dataset.investigation!==g.id;
+ genesisMenuSelect(g.id);
  $('dialogueTitle').textContent=g.id+' dialogue and evidence';
  $('dialogueScope').textContent=g.id==='G03'?'Learner replies are preserved verbatim from available context. Open the original tutor wording beneath each available entry; omitted passages are marked. Editorial summaries remain for all tutor entries. The audit distinguishes assistance from learner discovery.':g.id==='G02'?'Learner replies are preserved verbatim from available context; tutor interventions are editorial summaries. The audit distinguishes learner discoveries from supplied formal proof.':'Preserved learner words, tutor interventions, proof record and audit. Original chat widgets are reconstructed above; the archival text retains its documented limitations.';
  $('search').value='';$('role').value='all';transcript(g.transcript);if(g.id==='G01'){flock();draw(90,90)}if(g.id==='G02'){g2notes(g.notes||'Notes not yet saved.');g2city();g2part();g2draw();g2diagonal();g2strings();}if(g.id==='G03'){g3open(g)}else{$('g3-reflection').textContent='';$('g3-reflection-box').hidden=true;}
  }
  select.onchange=()=>{show(select.value);history.replaceState(null,'','?id='+encodeURIComponent(select.value))};
- show(new URLSearchParams(location.search).get('id')||records[records.length-1].id);$('loading').hidden=true;$('content').hidden=false;
+ show(new URLSearchParams(location.search).get('id')||records[records.length-1].id);$('loading').hidden=true;$('content').hidden=false;genesisMenuSchedule();
  const protect=()=>{if(session()?.user?.id!==owner||deviceMode()){ $('content').hidden=true;$('entries').replaceChildren();$('scope').textContent='';$('audit').textContent='';$('g2notes').textContent='';$('g3-reflection').textContent='';entries=[];location.replace('./')}};
  window.addEventListener('storage',protect);window.addEventListener('pageshow',protect);
 }
