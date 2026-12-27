@@ -47,6 +47,18 @@ main{max-width:1000px;padding-inline:clamp(12px,3vw,30px)}
 .entry[data-role=learner]{background:#fff8e9;border:1px solid #eadbbd;border-left:4px solid #c68c42}#entries .entry p{font-size:15px}
 @media(max-width:520px){.g2tiles{grid-template-columns:repeat(8,minmax(0,1fr))}.g2split{grid-template-columns:1fr}.g2diagtable td,.g2diagtable th{min-width:22px;padding:6px 3px}.g2digits{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.g2tile{transition:none}}
+
+/* G03: immediate members versus inclusion. */
+.g3layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g3tile{border:1px solid #d6e4dd;border-radius:14px;padding:14px;background:#f7faf8;min-width:0}
+.g3tile h3{color:#175744}.g3box{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:2px solid #278b79;border-radius:16px;padding:12px;margin:12px 0;min-height:70px}
+.g3package{border:2px solid #657ab4;background:#e8edf9;color:#243b70;border-radius:10px;padding:8px;font-weight:600;white-space:nowrap}
+.g3atom{border:1px solid #c2d3c9;border-radius:50%;width:36px;height:36px;display:inline-grid;place-items:center;background:#fff}
+.g3choice[aria-pressed=true]{background:#175744;color:#fff;border-color:#175744}
+.g3check{font-weight:700}.g3yes{color:#17623c}.g3no{color:#a1392e}
+.g3code{font:500 clamp(18px,4vw,26px)/1.55 Source,Georgia,serif;overflow-wrap:anywhere}
+.g3private{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:580px){.g3layout{grid-template-columns:1fr}}
 </style>
 </head>
 <body><main>
@@ -114,6 +126,35 @@ main{max-width:1000px;padding-inline:clamp(12px,3vw,30px)}
 <div class="g2visual"><div id="g2strings" class="g2digits"></div><p class="g2caption">Every tile shows the binary string and its unique natural-number index.</p></div>
 <div class="g2split" style="margin-top:12px"><div class="g2contrast"><small>Countably infinite</small><h3>0, 1, 00, 01, …</h3><p>Each string eventually ends.</p></div><div class="g2contrast"><small>Uncountable</small><h3>010110…</h3><p>Each sequence continues forever; a diagonal mismatch defeats any list.</p></div></div></section>
 <section class="panel g2stage" id="g2-pocket" data-investigation="G02" hidden><div class="eyebrow">Pocket Math Notes</div><h2>Infinity, in plain English</h2><div id="g2notes" class="g2notesgrid"></div></section>
+
+<section class="panel g2hero" data-investigation="G03" hidden>
+<div class="eyebrow">Genesis 003 · The Two Ledgers</div><h2>Membership vs inclusion</h2>
+<p>One entire package, or all its immediate contents? Keep the braces intact.</p>
+<div class="g2equation">A ∈ B &nbsp; ≠ &nbsp; A ⊆ B</div>
+<nav class="g2nav" aria-label="Jump to experiment"><a href="#g3-visual">Picture</a><a href="#g3-lab">Interactive laboratory</a><a href="#g3-recall">Recall</a><a href="#g2-evidence">Dialogue</a></nav>
+</section>
+<section class="panel g2stage" id="g3-visual" data-investigation="G03" hidden>
+<div class="eyebrow">Two ways to look inside a set</div><h2>The whole package or its contents?</h2><p>Let A = {1, 2}. The examples below show two different ways to construct B.</p>
+<div class="g3layout">
+<div class="g3tile"><h3>Membership · A ∈ B</h3><div class="g3code">B = {{1, 2}, 3}</div><div class="g3box" role="img" aria-label="B has two immediate elements: the set containing 1 and 2, and the number 3"><span class="g3package">A = {1, 2}</span><span class="g3atom">3</span></div><p><b>Look for A itself.</b> It is one immediate element. The 1 and 2 inside the package are not separate elements of B here.</p></div>
+<div class="g3tile"><h3>Inclusion · A ⊆ B</h3><div class="g3code">B = {1, 2, 3}</div><div class="g3box" role="img" aria-label="B has three separate immediate elements 1, 2, 3"><span class="g3atom">1</span><span class="g3atom">2</span><span class="g3atom">3</span></div><p><b>Look for each element of A.</b> Both 1 and 2 occur directly in B. A itself does not have to be an element.</p></div>
+</div>
+<div class="hint"><b>Reading braces.</b> In an explicit listing, commas at the first level inside the outer braces separate entries. Commas inside a nested set or ordered tuple belong to that package. Repeated entries still represent just one element. The outer boundary is notation, not an element.</div>
+</section>
+<section class="panel g2stage" id="g3-lab" data-investigation="G03" hidden>
+<div class="eyebrow">Interactive laboratory</div><h2>Build B, then test both relationships</h2><p>Choose a set A, then toggle the possible immediate elements of B. An empty B is allowed.</p>
+<label for="g3-a">Set A</label><select id="g3-a"><option value="pair">{1, 2}</option><option value="single">{1}</option><option value="empty">∅</option><option value="nested">{{1}}</option></select>
+<div class="g3code" id="g3-a-display"></div><div class="row" id="g3-choices" aria-label="Choose immediate members of B"></div>
+<div class="g3code" id="g3-b-display" aria-live="polite"></div><div class="g3box" id="g3-packages" aria-label="Immediate elements of B"></div>
+<div class="g3layout" aria-live="polite"><div class="g3tile"><h3>Membership</h3><div class="g3code" id="g3-member"></div><p id="g3-member-why"></p></div><div class="g3tile"><h3>Inclusion</h3><div class="g3code" id="g3-subset"></div><p id="g3-subset-why"></p></div></div>
+<div class="row" style="margin-top:12px"><button id="g3-reset">Reset experiment</button><small>Try making both true, both false, or only one true.</small></div>
+</section>
+<section class="panel g2stage" id="g3-recall" data-investigation="G03" hidden>
+<div class="eyebrow">Pocket recall</div><h2>When in doubt, return to the definition</h2>
+<p><b>Membership:</b> Is A itself an immediate element of B?</p><p><b>Inclusion:</b> Does every immediate element of A belong to B?</p>
+<div class="hint">If B = {1}, B ∈ C means {1} ∈ C, not 1 ∈ C. Preserve the braces when substituting. To use A ⊆ B in a proof, restate it before constructing B: every element of A must also belong to B.</div>
+<div id="g3-reflection-box" hidden><h3>Private learner reflection</h3><p class="g3private" id="g3-reflection"></p></div>
+</section>
 <section class="panel" id="g2-evidence">
 <div class="eyebrow">Private evidence</div><h2 id="dialogueTitle">Investigation dialogue</h2>
 <p id="dialogueScope"></p>
@@ -228,9 +269,26 @@ $('g2diagMode').onchange=()=>{newDiag();$('g2steps').value=0;g2diagonal()};
 $('g2reset').onclick=()=>{$('g2steps').value=0;g2diagonal()};
 $('g2step').onclick=()=>{$('g2steps').value=Math.min(8,Number($('g2steps').value)+1);g2diagonal()};
 let entries=[];
+
+const g3sets={pair:{label:'{1, 2}',members:['1','2'],whole:'{1, 2}'},single:{label:'{1}',members:['1'],whole:'{1}'},empty:{label:'∅',members:[],whole:'∅'},nested:{label:'{{1}}',members:['{1}'],whole:'{{1}}'}};
+let g3chosen=new Set();
+function g3reset(){const a=g3sets[$('g3-a').value];g3chosen=new Set([a.whole]);g3draw()}
+function g3draw(){
+ const a=g3sets[$('g3-a').value],pool=[...new Set([...a.members,a.whole,'3'])];
+ $('g3-a-display').textContent='A = '+a.label;
+ $('g3-choices').replaceChildren(...pool.map(v=>{const b=el('button',v,'g3choice');b.type='button';b.setAttribute('aria-pressed',String(g3chosen.has(v)));b.onclick=()=>{if(g3chosen.has(v))g3chosen.delete(v);else g3chosen.add(v);g3draw();$('g3-choices').querySelectorAll('button')[pool.indexOf(v)]?.focus()};return b}));
+ const values=pool.filter(v=>g3chosen.has(v));$('g3-b-display').textContent='B = '+(values.length?'{'+values.join(', ')+'}':'∅');
+ $('g3-packages').replaceChildren(...(values.length?values.map(v=>el('span',v,v.includes('{')||v==='∅'?'g3package':'g3atom')):[el('small','No elements')]));
+ const member=g3chosen.has(a.whole),missing=a.members.filter(v=>!g3chosen.has(v)),subset=!missing.length;
+ for(const [id,label,truth] of [['g3-member','A ∈ B',member],['g3-subset','A ⊆ B',subset]]){const e=$(id);e.textContent=label+' · '+(truth?'True':'False');e.className='g3code g3check '+(truth?'g3yes':'g3no')}
+ $('g3-member-why').textContent=member?'The entire set '+a.whole+' is an immediate element of B.':'The entire set '+a.whole+' is not an immediate element of B.';
+ $('g3-subset-why').textContent=!a.members.length?'A has no elements that could violate inclusion.':subset?'Every element of A occurs directly in B.':'Missing from B: '+missing.join(', ')+'.';
+}
+$('g3-a').onchange=g3reset;$('g3-reset').onclick=g3reset;
+function g3open(g){$('g3-a').value='pair';g3reset();$('g3-reflection').textContent=typeof g.pocketReflection==='string'?g.pocketReflection:'';$('g3-reflection-box').hidden=!$('g3-reflection').textContent}
 function transcript(t){
- const start=t.indexOf('01 | Opening scenario'),end=t.lastIndexOf('POST-SESSION AUDIT AND SOURCE NOTES');if(start<0||end<start)throw Error('Archive format is unavailable.');
- $('scope').textContent=t.slice(0,start).trim();$('audit').textContent=t.slice(end).trim();
+ const start=t.search(/^\d{2,} \| (?:Learner|Tutor|Opening scenario)/m),auditAt=t.lastIndexOf('POST-SESSION AUDIT AND SOURCE NOTES'),end=auditAt>=start&&auditAt>=0?auditAt:t.length;if(start<0)throw Error('Archive format is unavailable.');
+ $('scope').textContent=t.slice(0,start).trim();$('audit').textContent=end<t.length?t.slice(end).trim():'No separate post-session audit recorded yet.';
  entries=t.slice(start,end).split(/(?=^\d{2,} \| (?:Learner|Tutor|Opening scenario))/m).filter(x=>x.trim()).map(x=>{const at=x.indexOf('\n'),label=x.slice(0,at),body=x.slice(at+1).trim();return{label,body,role:label.includes('| Learner')?'learner':'tutor'}});
  render();
 }
@@ -248,12 +306,12 @@ async function open(){
  const anchor=$('drive');anchor.hidden=true;anchor.removeAttribute('href');if(g.driveUrl){try{const link=new URL(g.driveUrl);if(link.protocol==='https:'&&link.hostname==='docs.google.com'&&link.pathname.startsWith('/document/d/')){anchor.href=link.href;anchor.hidden=false}}catch{}}
  for(const section of document.querySelectorAll('[data-investigation]'))section.hidden=section.dataset.investigation!==g.id;
  $('dialogueTitle').textContent=g.id+' dialogue and evidence';
- $('dialogueScope').textContent=g.id==='G02'?'Learner replies are preserved verbatim from available context; tutor interventions are editorial summaries. The audit distinguishes learner discoveries from supplied formal proof.':'Preserved learner words, tutor interventions, proof record and audit. Original chat widgets are reconstructed above; the archival text retains its documented limitations.';
- $('search').value='';$('role').value='all';transcript(g.transcript);if(g.id==='G01'){flock();draw(90,90)}if(g.id==='G02'){g2notes(g.notes||'Notes not yet saved.');g2city();g2part();g2draw();g2diagonal();g2strings();}
+ $('dialogueScope').textContent=(g.id==='G02'||g.id==='G03')?'Learner replies are preserved verbatim from available context; tutor interventions are editorial summaries. The audit distinguishes learner discoveries from supplied formal proof.':'Preserved learner words, tutor interventions, proof record and audit. Original chat widgets are reconstructed above; the archival text retains its documented limitations.';
+ $('search').value='';$('role').value='all';transcript(g.transcript);if(g.id==='G01'){flock();draw(90,90)}if(g.id==='G02'){g2notes(g.notes||'Notes not yet saved.');g2city();g2part();g2draw();g2diagonal();g2strings();}if(g.id==='G03'){g3open(g)}else{$('g3-reflection').textContent='';$('g3-reflection-box').hidden=true;}
  }
  select.onchange=()=>{show(select.value);history.replaceState(null,'','?id='+encodeURIComponent(select.value))};
  show(new URLSearchParams(location.search).get('id')||records[records.length-1].id);$('loading').hidden=true;$('content').hidden=false;
- const protect=()=>{if(session()?.user?.id!==owner||deviceMode()){ $('content').hidden=true;$('entries').replaceChildren();$('scope').textContent='';$('audit').textContent='';$('g2notes').textContent='';entries=[];location.replace('./')}};
+ const protect=()=>{if(session()?.user?.id!==owner||deviceMode()){ $('content').hidden=true;$('entries').replaceChildren();$('scope').textContent='';$('audit').textContent='';$('g2notes').textContent='';$('g3-reflection').textContent='';entries=[];location.replace('./')}};
  window.addEventListener('storage',protect);window.addEventListener('pageshow',protect);
 }
 open().catch(()=>{$('content').hidden=true;$('message').textContent='Private Genesis evidence could not be loaded. Return to Foundations and sign in again.'});
