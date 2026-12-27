@@ -59,6 +59,21 @@ main{max-width:1000px;padding-inline:clamp(12px,3vw,30px)}
 .g3code{font:500 clamp(18px,4vw,26px)/1.55 Source,Georgia,serif;overflow-wrap:anywhere}
 .g3private{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:580px){.g3layout{grid-template-columns:1fr}}
+
+/* G03 expanded retrospective casebook */
+.g3journey{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.g3journey a{display:block;border:1px solid #d6e4dd;background:#f7faf8;border-radius:14px;padding:12px;text-decoration:none}
+.g3journey a b{display:block;color:#175744}.g3journey small{display:block}
+.g3ledger{display:flex;gap:7px;align-items:center;flex-wrap:wrap;min-height:56px;padding:12px;border:1px solid #d6e4dd;border-radius:12px;background:#fff}
+.g3ledger span{padding:8px 12px;border-radius:9px;border:1px solid #c4d9cf;background:#edf5ef}
+.g3ledger .g3mismatch{border:2px solid #bd6f61;background:#fff1ed;color:#8a2c23}
+.g3rule{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;padding:10px 0;border-bottom:1px solid #dfe5df}
+.g3rule:last-child{border-bottom:none}.g3rule b{font-variant-numeric:tabular-nums}
+.g3rule small{display:block;margin-top:4px}.g3note{font-size:13px;color:#53655e}
+.g3diagram{width:100%;height:auto;max-height:260px;display:block;background:#f7faf8;border-radius:14px;border:1px solid #dfe5df}
+.g3original{margin-top:9px;border-top:1px solid #d4e0d7;padding-top:5px}
+.g3original summary{font-size:13px}.g3original p{padding:10px;border-radius:10px;background:white;border:1px solid #d8e3db}
+.g3source{font-size:14px;overflow-wrap:anywhere}
 </style>
 </head>
 <body><main>
@@ -128,10 +143,25 @@ main{max-width:1000px;padding-inline:clamp(12px,3vw,30px)}
 <section class="panel g2stage" id="g2-pocket" data-investigation="G02" hidden><div class="eyebrow">Pocket Math Notes</div><h2>Infinity, in plain English</h2><div id="g2notes" class="g2notesgrid"></div></section>
 
 <section class="panel g2hero" data-investigation="G03" hidden>
-<div class="eyebrow">Genesis 003 · The Two Ledgers</div><h2>Membership vs inclusion</h2>
-<p>One entire package, or all its immediate contents? Keep the braces intact.</p>
+<div class="eyebrow">Genesis 003 · The Two Ledgers</div><h2>The Two Ledgers</h2>
+<p>Reconstruct set equality, distinguish packages from contents, test logical rules and transfer the ideas to geometry.</p>
 <div class="g2equation">A ∈ B &nbsp; · &nbsp; A ⊆ B</div>
-<nav class="g2nav" aria-label="Jump to experiment"><a href="#g3-visual">Picture</a><a href="#g3-lab">Interactive laboratory</a><a href="#g3-recall">Recall</a><a href="#g2-evidence">Dialogue</a></nav>
+<nav class="g2nav" aria-label="Jump to experiment"><a href="#g3-journey">Journey</a><a href="#g3-equality">Equality</a><a href="#g3-lab">Membership</a><a href="#g3-empty">Empty sets</a><a href="#g3-chains">Implications</a><a href="#g3-transfer">Geometry</a><a href="#g3-recall">Recall</a><a href="#g2-evidence">Dialogue</a></nav>
+</section>
+
+<section class="panel g2stage" id="g3-journey" data-investigation="G03" hidden>
+<div class="eyebrow">Retrospective casebook · Completed investigation</div><h2>From ledgers to mathematical identity</h2>
+<p>In a fictional ancient archive, two scribes list the same kinds of goods in different orders. The mathematical challenge is to define sameness without relying on order, duplicate entries, or a procedure that has to finish.</p>
+<div class="g3journey"><a href="#g3-equality"><b>01 · Equality</b><small>Order, duplicates and mismatches</small></a><a href="#g3-visual"><b>02 · Membership</b><small>Whole objects versus contents</small></a><a href="#g3-empty"><b>03 · Empty sets</b><small>Identity, nesting and vacuous truth</small></a><a href="#g3-chains"><b>04 · Implications</b><small>Guaranteed deductions and counterexamples</small></a><a href="#g3-transfer"><b>05 · Transfer</b><small>Ordered pairs on the real plane</small></a><a href="#g3-recall"><b>06 · Pocket recall</b><small>Definitions before constructions</small></a><a href="#g2-evidence"><b>07 · Original dialogue</b><small id="g3-evidence-count">Private evidence</small></a></div>
+</section>
+<section class="panel g2stage" id="g3-equality" data-investigation="G03" hidden>
+<div class="eyebrow">Laboratory 01 · Extensional equality</div><h2>Find the mismatch</h2><p>These ledgers list values, not distinct physical objects. Change the second ledger. Order and repeated entries do not affect the set represented by a ledger.</p>
+<div class="g3layout"><div class="g3tile"><h3>Ledger A</h3><div class="g3ledger" id="g3-ledger-a"></div></div><div class="g3tile"><h3>Ledger B</h3><div class="g3ledger" id="g3-ledger-b"></div></div></div>
+<label>Choose the values present in B</label><div id="g3-eq-choices" class="row"></div>
+<div class="row" style="margin-top:10px"><button id="g3-eq-reverse">Reverse B</button><button id="g3-eq-dup">Toggle duplicates</button><button id="g3-eq-reset">Reset</button></div>
+<div class="hint" id="g3-eq-result" aria-live="polite"></div><p id="g3-eq-reason"></p>
+<div class="g3code">A = B iff (A ⊆ B) and (B ⊆ A)</div><p>Each direction asks whether every element of one set occurs in the other. A single mismatch disproves equality. Both directions must be true; a biconditional between those two inclusion statements is insufficient because both can be false.</p>
+<details><summary>What changes for infinite ledgers?</summary><p>The lists 1, 2, 3, … and 1, 1, 2, 2, 3, 3, … represent the same set of positive integers. The rule for both lists proves that they contain precisely the same values. Inspecting finitely many entries alone cannot prove equality of arbitrary infinite lists. The definition is not an algorithm for deciding all such cases.</p></details>
 </section>
 <section class="panel g2stage" id="g3-visual" data-investigation="G03" hidden>
 <div class="eyebrow">Two ways to look inside a set</div><h2>The whole package or its contents?</h2><p>Let A = {1, 2}. The examples below show two different ways to construct B.</p>
@@ -148,6 +178,41 @@ main{max-width:1000px;padding-inline:clamp(12px,3vw,30px)}
 <div class="g3code" id="g3-b-display" aria-live="polite"></div><div class="g3box" id="g3-packages" aria-label="Immediate elements of B"></div>
 <div class="g3layout" aria-live="polite"><div class="g3tile"><h3>Membership</h3><div class="g3code" id="g3-member"></div><p id="g3-member-why"></p></div><div class="g3tile"><h3>Inclusion</h3><div class="g3code" id="g3-subset"></div><p id="g3-subset-why"></p></div></div>
 <div class="row" style="margin-top:12px"><button id="g3-reset">Reset experiment</button><small>Try making both true, both false, or only one true.</small></div>
+</section>
+
+<section class="panel g2stage" id="g3-empty" data-investigation="G03" hidden>
+<div class="eyebrow">Laboratory 03 · Immediate contents</div><h2>How deep is the package?</h2>
+<p>Start with the empty set and repeatedly put the entire object into a new singleton. A package is an element only at the immediately enclosing level.</p>
+<label for="g3-depth">Number of enclosing singleton layers: <b id="g3-depth-value">1</b></label><input id="g3-depth" type="range" min="0" max="5" value="1">
+<svg id="g3-depth-svg" class="g3diagram" viewBox="0 0 340 240" role="img" aria-label="Nested empty-set packages"></svg>
+<div class="g3code" id="g3-depth-formula"></div><div class="hint" id="g3-depth-result" aria-live="polite"></div>
+<div class="g3layout"><div class="g3tile"><h3>Universal inclusion</h3><div class="g3code">∅ ⊆ B</div><p>There is no element of ∅ that can violate inclusion. This does not require ∅ to be an element of B.</p></div><div class="g3tile"><h3>Uniqueness</h3><div class="g3code">E = F if both are empty</div><p>No mismatch is possible. Mathematical sets are identified by their elements, not by the identity of a physical container. The outer braces are notation, not a member.</p></div></div>
+<p>Also: the power set of ∅ is {∅}, which has one element, not zero.</p>
+</section>
+<section class="panel g2stage" id="g3-chains" data-investigation="G03" hidden>
+<div class="eyebrow">Laboratory 04 · Proof and counterexample</div><h2>Which deductions always work?</h2><p>Select a worked construction. Each row evaluates a combined premise and conclusion separately. A single true premise with a false conclusion disproves universal validity.</p>
+<label for="g3-chain-example">Construction</label><select id="g3-chain-example" style="max-width:100%;width:100%">
+<option value="0">Inclusion chain</option><option value="1">Nested membership chain</option><option value="2">Membership then inclusion</option><option value="3" selected>Empty-set counterexample</option><option value="4">Same A and B, add ∅ to C</option><option value="5">False premise</option><option value="6">Equality case A = B</option></select>
+<div class="g3code" id="g3-chain-sets"></div><div id="g3-chain-results" aria-live="polite"></div>
+<div class="hint" id="g3-chain-note"></div>
+<details><summary>Formal conclusions</summary><p>A ⊆ B and B ⊆ C imply A ⊆ C: an arbitrary member of A belongs to B, hence to C.</p><p>A ∈ B and B ⊆ C imply A ∈ C: apply inclusion to the object A.</p><p>A ∈ B and B ∈ C need not imply A ∈ C: immediate membership is not inherited through nesting.</p><p>A ⊆ B and B ∈ C need not imply A ∈ C: choose A=∅, B={1}, C={{1}}. In the special case A=B the implication holds, but that does not establish a universal rule.</p></details>
+</section>
+<section class="panel g2stage" id="g3-transfer" data-investigation="G03" hidden>
+<div class="eyebrow">Laboratory 05 · Textbook transfer</div><h2>From sets to geometry</h2>
+<p class="g3source">Richard Hammack, <i>Book of Proof</i>, 3rd ed., §1.3, exercise 16, printed p. 15. Retrospective worked exercise; notation assistance recorded in the dialogue.</p>
+<div class="g3code">A = {(x,y) ∈ ℝ² : x² − x = 0}<br>B = {(x,y) ∈ ℝ² : x − 1 = 0}</div>
+<p>Choose an x-coordinate and move the y-coordinate. The lines represent infinitely many points, not just the integers marked on the grid.</p>
+<div class="g3layout"><label for="g3-x">x-coordinate<select id="g3-x"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select></label><label for="g3-y">y-coordinate: <b id="g3-y-value">0</b><input id="g3-y" type="range" min="-3" max="3" step="0.25" value="0"></label></div>
+<svg class="g3diagram" viewBox="0 0 340 250" role="img" aria-label="Vertical lines x equals zero and x equals one, with a movable point">
+<g stroke="#dce7df" stroke-width="1"><path d="M30 38H310 M30 66H310 M30 94H310 M30 122H310 M30 150H310 M30 178H310 M30 206H310"/><path d="M58 24V220 M114 24V220 M170 24V220 M226 24V220 M282 24V220"/></g>
+<path d="M30 122H310 M114 20V224" stroke="#82988e" stroke-width="1.3"/><path d="M114 22V222" stroke="#b27b2b" stroke-width="4" stroke-dasharray="7 4"/><path d="M170 22V222" stroke="#147c73" stroke-width="4"/>
+<g font-size="12" fill="#53655e" text-anchor="middle"><text x="58" y="239">−1</text><text x="114" y="239">0</text><text x="170" y="239">1</text><text x="226" y="239">2</text><text x="282" y="239">3</text><text x="319" y="126">x</text><text x="104" y="15">y</text></g>
+<circle id="g3-point" cx="114" cy="122" r="8" fill="#243b70" stroke="white" stroke-width="2"/>
+</svg><div class="row"><small>Dashed amber: A only</small><small>Solid teal: A and B</small></div><div class="hint" id="g3-point-result" aria-live="polite"></div>
+<details><summary>Proof and learner outcome</summary><p>x²−x=x(x−1)=0 iff x=0 or x=1. B restricts x to 1; y is unrestricted in both. Every point (0,y), for y∈ℝ, belongs to A but not B. Thus A ⊈ B, and B ⊊ A. The learner found the x-values and later the whole family of counterexamples, after assistance on ordered-pair notation.</p></details>
+</section>
+<section class="panel g2stage" id="g3-history" data-investigation="G03" hidden>
+<div class="eyebrow">Historical and mathematical consolidation</div><h2>The axiom of extensionality</h2><div class="g3code">A = B iff ∀x (x ∈ A iff x ∈ B)</div><p>Set identity is determined by elements. Zermelo included extensionality in his 1908 axiomatization; it is also a foundational axiom of ZF. The ancient ledger setting is fictional, not a historical claim about the origin of set theory.</p><p class="g3source"><a href="https://plato.stanford.edu/entries/zermelo-set-theory/" target="_blank" rel="noopener">Stanford Encyclopedia of Philosophy: Zermelo’s Axiomatization of Set Theory</a> · <a href="https://plato.stanford.edu/entries/set-theory/ZF.html" target="_blank" rel="noopener">Zermelo–Fraenkel Set Theory</a></p><div class="hint">Retrospective guided reconstruction. Formalization and the tutor's interventions are documented separately; this edition does not claim independent mastery.</div>
 </section>
 <section class="panel g2stage" id="g3-recall" data-investigation="G03" hidden>
 <div class="eyebrow">Pocket recall</div><h2>When in doubt, return to the definition</h2>
@@ -285,14 +350,62 @@ function g3draw(){
  $('g3-subset-why').textContent=!a.members.length?'A has no elements that could violate inclusion.':subset?'Every element of A occurs directly in B.':'Missing from B: '+missing.join(', ')+'.';
 }
 $('g3-a').onchange=g3reset;$('g3-reset').onclick=g3reset;
-function g3open(g){$('g3-a').value='pair';g3reset();$('g3-reflection').textContent=typeof g.pocketReflection==='string'?g.pocketReflection:'';$('g3-reflection-box').hidden=!$('g3-reflection').textContent}
+
+let g3eqValues=new Set([1,2,3]),g3eqReversed=false,g3eqDuplicates=false;
+function g3eqCompare(a,b){const sa=new Set(a),sb=new Set(b),onlyA=[...sa].filter(x=>!sb.has(x)),onlyB=[...sb].filter(x=>!sa.has(x));return {onlyA,onlyB,equal:!onlyA.length&&!onlyB.length}}
+function g3eqDraw(){
+ const a=[1,2,3];let b=[...g3eqValues].sort((x,y)=>x-y);if(g3eqReversed)b.reverse();if(g3eqDuplicates)b=b.flatMap(x=>[x,x]);
+ const r=g3eqCompare(a,b);
+ for(const [id,values,missing] of [['g3-ledger-a',a,r.onlyA],['g3-ledger-b',b,r.onlyB]])$(id).replaceChildren(...(values.length?values.map(x=>el('span',x,missing.includes(x)?'g3mismatch':'')):[el('small','Empty ledger')]));
+ $('g3-eq-choices').replaceChildren(...[1,2,3,4].map(x=>{const b=el('button',x,'g3choice');b.type='button';b.setAttribute('aria-pressed',String(g3eqValues.has(x)));b.onclick=()=>{g3eqValues.has(x)?g3eqValues.delete(x):g3eqValues.add(x);g3eqDraw();$('g3-eq-choices').querySelectorAll('button')[x-1]?.focus()};return b}));
+ $('g3-eq-result').textContent=(r.equal?'Equal sets. ':'Unequal sets. ')+'A ⊆ B: '+(!r.onlyA.length?'True':'False')+' · B ⊆ A: '+(!r.onlyB.length?'True':'False');
+ $('g3-eq-reason').textContent=r.equal?'No mismatch, even if the listings look different.':'Only in A: '+(r.onlyA.join(', ')||'none')+'; only in B: '+(r.onlyB.join(', ')||'none')+'.';
+ $('g3-eq-dup').setAttribute('aria-pressed',String(g3eqDuplicates));$('g3-eq-reverse').setAttribute('aria-pressed',String(g3eqReversed));
+}
+function g3eqReset(){g3eqValues=new Set([1,2,3]);g3eqReversed=false;g3eqDuplicates=false;g3eqDraw()}
+$('g3-eq-reverse').onclick=()=>{g3eqReversed=!g3eqReversed;g3eqDraw()};$('g3-eq-dup').onclick=()=>{g3eqDuplicates=!g3eqDuplicates;g3eqDraw()};$('g3-eq-reset').onclick=g3eqReset;
+function g3depth(){const n=Number($('g3-depth').value),svg=$('g3-depth-svg');svg.replaceChildren();$('g3-depth-value').textContent=n;
+ for(let i=0;i<=n;i++){const r=document.createElementNS('http://www.w3.org/2000/svg','rect'),pad=12+i*17;r.setAttribute('x',pad);r.setAttribute('y',pad);r.setAttribute('width',340-2*pad);r.setAttribute('height',240-2*pad);r.setAttribute('rx',Math.max(6,18-i*2));r.setAttribute('fill',i===n?'#e9edf8':i%2?'#edf4f0':'#f9fbfa');r.setAttribute('stroke',i===n?'#657ab4':'#278b79');r.setAttribute('stroke-width','2');svg.append(r)}
+ const label=document.createElementNS('http://www.w3.org/2000/svg','text');label.setAttribute('x','170');label.setAttribute('y','126');label.setAttribute('text-anchor','middle');label.setAttribute('font-size','20');label.setAttribute('fill','#243b70');label.textContent='∅';svg.append(label);
+ const fmt=k=>'{'.repeat(k)+'∅'+'}'.repeat(k);
+ $('g3-depth-formula').textContent='B = '+fmt(n);
+ $('g3-depth-result').textContent=n===0?'B has zero elements. The empty set is not an element of itself.':'B has exactly one immediate element: '+fmt(n-1)+'. '+(n===1?'Here ∅ ∈ B.':'Here ∅ is nested more deeply and is not an immediate element of B.');
+}
+$('g3-depth').oninput=g3depth;
+const g3examples=[
+ {a:[1],b:[1,2],c:[1,2,3],note:'Both inclusions hold, so inclusion transitivity applies.'},
+ {a:[1],b:[[1],2],c:[[[1],2],3],note:'A is inside B; B is an entire element of C. A is not an immediate element of C.'},
+ {a:[1],b:[[1],2],c:[[1],2,3],note:'A belongs to B, and every element of B belongs to C. Therefore A belongs to C.'},
+ {a:[],b:[1],c:[[1]],note:'The combined premise of the fourth rule is true but its conclusion is false. One counterexample suffices.'},
+ {a:[],b:[1],c:[[1],[]],note:'Only C changed. Now the fourth rule has true premises and true conclusion; this does not undo the counterexample.'},
+ {a:[2],b:[1],c:[[1]],note:'The fourth rule has a false combined premise, so this instance of the implication is true vacuously.'},
+ {a:[1],b:[1],c:[[1]],note:'A=B is a valid special case. The fourth implication holds here, not necessarily in all cases.'}
+];
+function g3key(x){return Array.isArray(x)?'s:'+JSON.stringify([...new Set(x.map(g3key))].sort()):'n:'+String(x)}
+function g3has(x,s){return Array.isArray(s)&&s.some(v=>g3key(v)===g3key(x))}
+function g3incl(a,b){return Array.isArray(a)&&Array.isArray(b)&&a.every(x=>g3has(x,b))}
+function g3fmt(x){return Array.isArray(x)?x.length?'{'+x.map(g3fmt).join(', ')+'}':'∅':String(x)}
+function g3rules(a,b,c){return [
+ ['A ⊆ B and B ⊆ C ⇒ A ⊆ C',g3incl(a,b)&&g3incl(b,c),g3incl(a,c)],
+ ['A ∈ B and B ∈ C ⇒ A ∈ C',g3has(a,b)&&g3has(b,c),g3has(a,c)],
+ ['A ∈ B and B ⊆ C ⇒ A ∈ C',g3has(a,b)&&g3incl(b,c),g3has(a,c)],
+ ['A ⊆ B and B ∈ C ⇒ A ∈ C',g3incl(a,b)&&g3has(b,c),g3has(a,c)]
+]}
+function g3chain(){const e=g3examples[Number($('g3-chain-example').value)];$('g3-chain-sets').textContent='A = '+g3fmt(e.a)+'; B = '+g3fmt(e.b)+'; C = '+g3fmt(e.c);$('g3-chain-note').textContent=e.note;
+ $('g3-chain-results').replaceChildren(...g3rules(e.a,e.b,e.c).map(([name,p,q])=>{const row=el('div',undefined,'g3rule'),left=el('div'),ok=!p||q;left.append(el('b',name),el('small','Combined premise: '+(p?'True':'False')+' · Conclusion: '+(q?'True':'False')));row.append(left,el('b',ok?'True':'False',ok?'g3yes':'g3no'));return row}));
+}
+$('g3-chain-example').onchange=g3chain;
+function g3point(x){return {a:x*x-x===0,b:x-1===0}}
+function g3plane(){const x=Number($('g3-x').value),y=Number($('g3-y').value),r=g3point(x);$('g3-y-value').textContent=y;$('g3-point').setAttribute('cx',114+56*x);$('g3-point').setAttribute('cy',122-28*y);$('g3-point-result').textContent='('+x+', '+y+') '+(r.a?'∈':'∉')+' A and '+(r.b?'∈':'∉')+' B. '+(r.a&&!r.b?'A counterexample to A ⊆ B.':r.a&&r.b?'This point belongs to both sets.':'This point belongs to neither set.')}
+$('g3-x').onchange=g3plane;$('g3-y').oninput=g3plane;
+function g3open(g){g3eqReset();$('g3-depth').value=1;g3depth();$('g3-chain-example').value='3';g3chain();$('g3-x').value='0';$('g3-y').value='0';g3plane();$('g3-evidence-count').textContent=(g.learnerTurns||0)+' learner messages · '+(g.tutorExcerptCount||0)+' original tutor excerpts';$('g3-a').value='pair';g3reset();$('g3-reflection').textContent=typeof g.pocketReflection==='string'?g.pocketReflection:'';$('g3-reflection-box').hidden=!$('g3-reflection').textContent}
 function transcript(t){
  const start=t.search(/^\d{2,} \| (?:Learner|Tutor|Opening scenario)/m),auditAt=t.lastIndexOf('POST-SESSION AUDIT AND SOURCE NOTES'),end=auditAt>=start&&auditAt>=0?auditAt:t.length;if(start<0)throw Error('Archive format is unavailable.');
  $('scope').textContent=t.slice(0,start).trim();$('audit').textContent=end<t.length?t.slice(end).trim():'No separate post-session audit recorded yet.';
  entries=t.slice(start,end).split(/(?=^\d{2,} \| (?:Learner|Tutor|Opening scenario))/m).filter(x=>x.trim()).map(x=>{const at=x.indexOf('\n'),label=x.slice(0,at),body=x.slice(at+1).trim();return{label,body,role:label.includes('| Learner')?'learner':'tutor'}});
  render();
 }
-function render(){const q=$('search').value.toLowerCase().trim(),role=$('role').value,match=entries.filter(e=>(role==='all'||e.role===role)&&(!q||(e.label+' '+e.body).toLowerCase().includes(q)));$('matches').textContent=match.length+' / '+entries.length+' entries';const frag=document.createDocumentFragment();for(const e of match){const block=el('article',undefined,'entry');block.dataset.role=e.role;block.append(el('h3',e.label),el('p',e.body));frag.append(block)}$('entries').replaceChildren(frag)}
+function render(){const q=$('search').value.toLowerCase().trim(),role=$('role').value,match=entries.filter(e=>(role==='all'||e.role===role)&&(!q||(e.label+' '+e.body).toLowerCase().includes(q)));$('matches').textContent=match.length+' / '+entries.length+' entries';const frag=document.createDocumentFragment();for(const e of match){const block=el('article',undefined,'entry');block.dataset.role=e.role;const marker='Original tutor text (verbatim excerpts;';const cut=e.body.indexOf(marker);block.append(el('h3',e.label),el('p',cut<0?e.body:e.body.slice(0,cut).trim()));if(cut>=0){const details=el('details',undefined,'g3original');const line=e.body.indexOf('\n',cut);details.append(el('summary','Original tutor wording (excerpt)'),el('p',line<0?e.body.slice(cut):e.body.slice(line+1)));block.append(details)}frag.append(block)}$('entries').replaceChildren(frag)}
 $('search').oninput=render;$('role').onchange=render;
 async function open(){
  if(deviceMode()||!session()?.user?.id){$('message').textContent='Sign in with your Chrono-Deck account to open your private Genesis evidence. Device-only mode cannot read cloud records.';return}
@@ -306,7 +419,7 @@ async function open(){
  const anchor=$('drive');anchor.hidden=true;anchor.removeAttribute('href');if(g.driveUrl){try{const link=new URL(g.driveUrl);if(link.protocol==='https:'&&link.hostname==='docs.google.com'&&link.pathname.startsWith('/document/d/')){anchor.href=link.href;anchor.hidden=false}}catch{}}
  for(const section of document.querySelectorAll('[data-investigation]'))section.hidden=section.dataset.investigation!==g.id;
  $('dialogueTitle').textContent=g.id+' dialogue and evidence';
- $('dialogueScope').textContent=(g.id==='G02'||g.id==='G03')?'Learner replies are preserved verbatim from available context; tutor interventions are editorial summaries. The audit distinguishes learner discoveries from supplied formal proof.':'Preserved learner words, tutor interventions, proof record and audit. Original chat widgets are reconstructed above; the archival text retains its documented limitations.';
+ $('dialogueScope').textContent=g.id==='G03'?'Learner replies are preserved verbatim from available context. Open the original tutor wording beneath each available entry; omitted passages are marked. Editorial summaries remain for all tutor entries. The audit distinguishes assistance from learner discovery.':g.id==='G02'?'Learner replies are preserved verbatim from available context; tutor interventions are editorial summaries. The audit distinguishes learner discoveries from supplied formal proof.':'Preserved learner words, tutor interventions, proof record and audit. Original chat widgets are reconstructed above; the archival text retains its documented limitations.';
  $('search').value='';$('role').value='all';transcript(g.transcript);if(g.id==='G01'){flock();draw(90,90)}if(g.id==='G02'){g2notes(g.notes||'Notes not yet saved.');g2city();g2part();g2draw();g2diagonal();g2strings();}if(g.id==='G03'){g3open(g)}else{$('g3-reflection').textContent='';$('g3-reflection-box').hidden=true;}
  }
  select.onchange=()=>{show(select.value);history.replaceState(null,'','?id='+encodeURIComponent(select.value))};
