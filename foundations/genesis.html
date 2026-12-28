@@ -96,6 +96,20 @@ main{max-width:1000px;padding-inline:clamp(12px,3vw,30px)}
 <div class="cols"><div class="stat"><small>Genesis resolved</small><b id="progress"></b></div><div class="stat"><small>Recorded learner turns</small><b id="turns"></b></div><div class="stat"><small>Next investigation</small><b id="next" style="font-size:18px"></b></div></div>
 <p><a id="drive" target="_blank" rel="noopener noreferrer">Open original private Drive archive</a></p>
 </section>
+<section class="panel" id="g4-relation-check" data-investigation="G04" hidden aria-labelledby="g4-relation-title" style="border:2px solid #a96b24;border-top-width:6px">
+<div class="eyebrow" style="color:#795000">Essential proof checkpoint · Read before every nested-set proof</div>
+<h2 id="g4-relation-title">Never confuse membership with inclusion.</h2>
+<p>Do not count braces or infer a relationship from visual similarity. Read the symbol, identify the two objects, and apply the exact definition.</p>
+<div class="cols">
+<div class="stat"><b>X ∈ Y</b><strong>Find X itself.</strong><p>Is the whole object X one immediate element of Y?</p></div>
+<div class="stat"><b>X ⊆ Y</b><strong>Check every element of X.</strong><p>For every x ∈ X, verify x ∈ Y. The object X itself need not belong to Y.</p></div>
+</div>
+<div class="hint warn"><strong>Empty-set rule:</strong> ∅ ⊆ Y for every set Y. But ∅ ∈ Y only when ∅ itself is an immediate element of Y. The two statements are not interchangeable.</div>
+<h3>Before writing a conclusion</h3>
+<ol><li>Identify the left and right objects, preserving every brace.</li><li>Say the relation in words: “the whole object” or “every element.”</li><li>Check immediate elements only; do not silently reverse the direction or unwrap nested sets.</li><li>For inclusion, check every immediate element of the left-hand set, including the vacuous case when it has none.</li></ol>
+<p><strong>A true conclusion still needs the correct reason. Membership alone does not establish inclusion.</strong></p>
+<p><a href="?id=G03#g3-lab">Revisit the membership and inclusion laboratory</a></p>
+</section>
 <section class="panel" data-investigation="G01">
 <div class="eyebrow">Laboratory 01 · Quantity versus identity</div><h2>The merchant's gate</h2>
 <p>Match one stone to every departing sheep, then compare returning sheep. Change the number returning or substitute a sheep without changing the total.</p>
@@ -456,7 +470,7 @@ async function open(){
  for(const section of document.querySelectorAll('[data-investigation]'))section.hidden=section.dataset.investigation!==g.id;
  genesisMenuSelect(g.id);
  $('dialogueTitle').textContent=g.id+' dialogue and evidence';
- $('dialogueScope').textContent=g.id==='G03'?'Learner replies are preserved verbatim from available context. Open the original tutor wording beneath each available entry; omitted passages are marked. Editorial summaries remain for all tutor entries. The audit distinguishes assistance from learner discovery.':g.id==='G02'?'Learner replies are preserved verbatim from available context; tutor interventions are editorial summaries. The audit distinguishes learner discoveries from supplied formal proof.':'Preserved learner words, tutor interventions, proof record and audit. Original chat widgets are reconstructed above; the archival text retains its documented limitations.';
+ $('dialogueScope').textContent=g.id==='G03'?'Learner replies are preserved verbatim from available context. Open the original tutor wording beneath each available entry; omitted passages are marked. Editorial summaries remain for all tutor entries. The audit distinguishes assistance from learner discovery.':g.id==='G02'?'Learner replies are preserved verbatim from available context; tutor interventions are editorial summaries. The audit distinguishes learner discoveries from supplied formal proof.':g.id==='G04'?"Learner replies are preserved verbatim from available context; tutor interventions are labeled excerpts or editorial summaries. The general proof remains subject to the current private record. Original chat widgets are not reproduced.":'Preserved learner words, tutor interventions, proof record and audit. Original chat widgets are reconstructed above; the archival text retains its documented limitations.';
  $('search').value='';$('role').value='all';transcript(g.transcript);if(g.id==='G01'){flock();draw(90,90)}if(g.id==='G02'){g2notes(g.notes||'Notes not yet saved.');g2city();g2part();g2draw();g2diagonal();g2strings();}if(g.id==='G03'){g3open(g)}else{$('g3-reflection').textContent='';$('g3-reflection-box').hidden=true;}
  }
  select.onchange=()=>{show(select.value);history.replaceState(null,'','?id='+encodeURIComponent(select.value))};
