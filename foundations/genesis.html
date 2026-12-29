@@ -81,6 +81,31 @@ main{max-width:1000px;padding-inline:clamp(12px,3vw,30px)}
 #genesis-menu-up:hover{background:#edf4ef}
 #genesis-menu-up:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
 #genesis-menu-up .up-arrow{font-size:15px;line-height:1}
+
+/* G04 retrospective: mathematical vessels, two manuscripts and proof studio. */
+.g4hero{background:linear-gradient(135deg,#172d36,#354c4a 62%,#77613a);isolation:isolate}
+.g4hero:after{content:"∅";font-size:clamp(210px,55vw,480px);top:-50px;right:0;color:#ffe9ab16}
+.g4hero .g2equation{color:#f5d796}
+.g4lab{scroll-margin-top:16px}.g4lab .eyebrow{font-weight:700;color:#12685b}
+.g4grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g4surface{background:#f5f8f5;border:1px solid #dce6de;border-radius:16px;padding:clamp(12px,2.5vw,20px);min-width:0}
+.g4surface h3{margin:0 0 10px}.g4set{border:2px solid #278b79;border-radius:14px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px;min-height:65px;background:white}
+.g4set .g4set{min-height:40px;padding:8px;border-color:#657ab4;background:#edf0fa;color:#243b70}
+.g4atom{display:inline-flex;align-items:center;justify-content:center;min-width:30px;min-height:30px;padding:4px;border:1px solid #c9d9ce;background:#f2f7f2;border-radius:8px}
+.g4empty{font:italic 13px DM,system-ui;color:#697b72}.g4chip{border:1px solid #d3dfd4;border-radius:11px;background:#fff;padding:10px 8px;min-width:0;overflow-wrap:anywhere;text-align:center;transition:background .16s,border-color .16s}
+.g4chip[aria-pressed=true]{border:2px solid #177360;background:#e0f0e7;color:#124f40}.g4chip small{display:block}.g4tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:12px 0}.g4tile{border:1px solid #d3dfd4;border-radius:10px;background:#fff;padding:10px 6px;text-align:center;min-width:0;overflow-wrap:anywhere}
+.g4tile b{display:block;font:600 18px Source,Georgia,serif;color:#163c32}.g4tile small{font-size:11px}.g4tile.g4focus{border:2px solid #a87529;background:#fff5df}
+.g4count{font:600 clamp(35px,8vw,62px)/1 Source,Georgia,serif;color:#175744;font-variant-numeric:tabular-nums}.g4big{font:500 clamp(19px,4vw,26px) Source,Georgia,serif;overflow-wrap:anywhere}
+.g4verdict{padding:12px;border-radius:12px;background:#eef4ef;min-height:70px}.g4verdict strong{display:block;margin-bottom:4px}.g4yes{color:#17623c}.g4no{color:#a1392e}
+.g4meter{height:12px;border-radius:8px;background:#dfe8df;overflow:hidden;margin:5px 0 12px}.g4meter i{display:block;height:100%;background:#258b78;border-radius:8px;transition:width .2s}
+.g4meter.amber i{background:#bf8b39}.g4chain{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.g4chain button{flex:1 1 110px;max-width:100%;font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+.g4quizcard{padding:16px;border-radius:14px;background:#f1f6f2;border:1px solid #dae5dc}.g4quizcard button{min-width:90px}
+.g4quizcard .row{margin-top:12px}.g4quizcard .hint{margin-bottom:0}
+.g4splitnote{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px 0;border-top:1px solid #dce6df}
+@media(max-width:560px){.g4grid{grid-template-columns:1fr}.g4tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.g4chip,.g4meter i{transition:none}}
+
 </style>
 </head>
 <body><main>
@@ -96,6 +121,11 @@ main{max-width:1000px;padding-inline:clamp(12px,3vw,30px)}
 <div class="cols"><div class="stat"><small>Genesis resolved</small><b id="progress"></b></div><div class="stat"><small>Recorded learner turns</small><b id="turns"></b></div><div class="stat"><small>Next investigation</small><b id="next" style="font-size:18px"></b></div></div>
 <p><a id="drive" target="_blank" rel="noopener noreferrer">Open original private Drive archive</a></p>
 </section>
+<section class="panel g2hero g4hero" data-investigation="G04" hidden>
+<div class="eyebrow">Genesis 004 / Visual casebook</div><h2>The Empty Vessel</h2><p>One empty set. Two relations. Six chapters of discovery. Rebuild the arguments, inspect the immediate objects and test your intuition.</p>
+<div class="g2equation">∅ ⊆ A &nbsp; · &nbsp; ∅ ∈ A ?</div>
+<nav class="g2nav" aria-label="G04 chapter menu"><a href="#g4-relation-check">Proof checkpoint</a><a href="#g4-vessels">01 Vessels</a><a href="#g4-chain">02 Nested chain</a><a href="#g4-size">03 Size barrier</a><a href="#g4-twins">04 Twin manuscripts</a><a href="#g4-recall">05 Recall</a><a href="#g2-evidence">Evidence</a></nav>
+</section>
 <section class="panel" id="g4-relation-check" data-investigation="G04" hidden aria-labelledby="g4-relation-title" style="border:2px solid #a96b24;border-top-width:6px">
 <div class="eyebrow" style="color:#795000">Essential proof checkpoint · Read before every nested-set proof</div>
 <h2 id="g4-relation-title">Never confuse membership with inclusion.</h2>
@@ -109,6 +139,37 @@ main{max-width:1000px;padding-inline:clamp(12px,3vw,30px)}
 <ol><li>Identify the left and right objects, preserving every brace.</li><li>Say the relation in words: “the whole object” or “every element.”</li><li>Check immediate elements only; do not silently reverse the direction or unwrap nested sets.</li><li>For inclusion, check every immediate element of the left-hand set, including the vacuous case when it has none.</li></ol>
 <p><strong>A true conclusion still needs the correct reason. Membership alone does not establish inclusion.</strong></p>
 <p><a href="?id=G03#g3-lab">Revisit the membership and inclusion laboratory</a></p>
+</section>
+
+<section class="panel g4lab" id="g4-vessels" data-investigation="G04" hidden>
+<div class="eyebrow">Laboratory 01 · Immediate members</div><h2>What does the vessel contain?</h2><p>Choose two objects. Membership looks for the entire left object; inclusion inspects its immediate contents. Nested outlines are separate packages.</p>
+<div class="g4grid"><div class="g4surface"><label for="g4-left">Left set X</label><select id="g4-left" style="width:100%"></select><div class="g4big" id="g4-left-fmt"></div><div id="g4-left-box"></div><small id="g4-left-count"></small></div><div class="g4surface"><label for="g4-right">Right set A</label><select id="g4-right" style="width:100%"></select><div class="g4big" id="g4-right-fmt"></div><div id="g4-right-box"></div><small id="g4-right-count"></small></div></div>
+<div class="g4grid" style="margin-top:12px" aria-live="polite"><div class="g4verdict" id="g4-member"></div><div class="g4verdict" id="g4-subset"></div></div>
+<div class="row" style="margin-top:12px"><button id="g4-empty-case">Test ∅ against ∅</button><button id="g4-both-case">Test a set that is both</button></div>
+<details><summary>Why vacuous truth?</summary><p>To disprove X ⊆ A, find an x ∈ X with x ∉ A. When X = ∅ there is no such x. This establishes inclusion, not membership.</p><p>For any sets A and B, {A} ⊆ {B} exactly when A = B. Inclusion A ⊆ B alone does not establish singleton inclusion.</p></details>
+</section>
+<section class="panel g4lab" id="g4-chain" data-investigation="G04" hidden>
+<div class="eyebrow">Laboratory 02 · Constructive proof</div><h2>A chain of nested singletons</h2><p>Grow a set A containing s₀, …, sₙ₋₁, where s₀ = ∅ and sₖ₊₁ = {sₖ}. Tap an object to inspect the reason it belongs to the power set. This is a retrospective of G04's completed construction, not a definition of natural numbers.</p>
+<label for="g4-n">Number of immediate elements: <b id="g4-n-value">3</b></label><input id="g4-n" type="range" min="1" max="7" value="3">
+<div class="g4surface"><div class="g4big" id="g4-chain-fmt"></div><div class="g4chain" id="g4-chain-buttons"></div><div class="g4verdict" id="g4-chain-proof" aria-live="polite"></div></div>
+<details><summary>Why are the objects distinct?</summary><p>If sᵢ = sⱼ for i &lt; j, cancel i matching outer singleton layers. That would imply ∅ = sⱼ₋ᵢ, a nonempty singleton. Contradiction. Hence the n listed objects are distinct. Every sₖ with k ≥ 1 has its predecessor in A; ∅ is a subset vacuously. Therefore A ⊆ P(A).</p></details>
+</section>
+<section class="panel g4lab" id="g4-size" data-investigation="G04" hidden>
+<div class="eyebrow">Laboratory 03 · The size barrier</div><h2>Can the power set fit inside A?</h2><p>Change the size of a finite set. Compare the number of available places to the number of distinct subsets.</p><label for="g4-size-n">|A| = <b id="g4-size-value">3</b></label><input type="range" min="0" max="10" value="3" id="g4-size-n">
+<div class="g4surface"><div class="g4grid"><div><small>Original set</small><div class="g4count" id="g4-size-a">3</div></div><div><small>Power set</small><div class="g4count" id="g4-size-p">8</div></div></div><label>Original set</label><div class="g4meter"><i id="g4-meter-a"></i></div><label>Power set</label><div class="g4meter amber"><i id="g4-meter-p"></i></div><small>Linear scale, relative to the power-set size.</small><div class="hint" id="g4-size-proof" aria-live="polite"></div></div>
+<details><summary>General proof</summary><p>For finite |A|=n, P(A) contains ∅ and n different singletons. Thus |P(A)|=2ⁿ≥n+1&gt;n. If P(A)⊆A, its cardinality could not exceed |A|. Contradiction.</p></details>
+</section>
+<section class="panel g4lab" id="g4-twins" data-investigation="G04" hidden>
+<div class="eyebrow">Laboratory 04 · Textbook transfer</div><h2>The twin manuscripts</h2><p>One symbol changes the task. Choose the relation and the size limit. Select a tile to inspect its role in the construction. The original exercises use three base elements and limit 1.</p>
+<div class="row"><button id="g4-mode-member" class="g4chip" aria-pressed="true">I · X ∈ P(A)</button><button id="g4-mode-subset" class="g4chip" aria-pressed="false">II · X ⊆ P(A)</button></div>
+<div class="g4grid" style="margin-top:12px"><label for="g4-base">Base set A<select id="g4-base" style="width:100%"><option value="0">∅</option><option value="1">{1}</option><option value="2">{1,2}</option><option value="3" selected>{1,2,3}</option></select></label><label for="g4-limit">Maximum immediate members of X<select id="g4-limit" style="width:100%"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option></select></label></div>
+<div class="g4surface" style="margin-top:12px"><small id="g4-twin-query"></small><div class="g4count" id="g4-twin-count"></div><p id="g4-twin-explain"></p><div class="g4tiles" id="g4-twin-tiles"></div><div class="g4verdict" id="g4-twin-detail" aria-live="polite"></div><details><summary>Complete resulting collection</summary><p class="g4big" id="g4-twin-full"></p></details></div>
+<small>Source: Richard Hammack, <i>Book of Proof</i>, §1.4, exercises 10–11, printed p.17. Variable base size and limits are retrospective extensions.</small>
+</section>
+<section class="panel g4lab" id="g4-recall" data-investigation="G04" hidden>
+<div class="eyebrow">Laboratory 05 · Retrieval practice</div><h2>Read the symbol. Then decide.</h2><p>Answer before revealing feedback. These are local, unscored review checks; nothing changes your official progress.</p>
+<div class="g4quizcard"><div class="row between"><small id="g4-q-index"></small><small id="g4-q-score"></small></div><div class="g4big" id="g4-q-text"></div><div class="row"><button id="g4-q-true">True</button><button id="g4-q-false">False</button><button id="g4-q-next" disabled>Next →</button><button id="g4-q-reset">Restart</button></div><div id="g4-q-feedback" class="hint" aria-live="polite">Make your prediction.</div></div>
+<div class="g4surface" style="margin-top:12px"><h3>Pocket recall</h3><p><b>∅ ⊆ A always.</b> No element of ∅ can violate inclusion.</p><p><b>∈</b> checks the whole package; <b>⊆</b> checks its immediate contents. Cardinality measures number, not identity or nesting depth.</p></div>
 </section>
 <section class="panel" data-investigation="G01">
 <div class="eyebrow">Laboratory 01 · Quantity versus identity</div><h2>The merchant's gate</h2>
@@ -421,10 +482,43 @@ function g3point(x){return {a:x*x-x===0,b:x-1===0}}
 function g3plane(){const x=Number($('g3-x').value),y=Number($('g3-y').value),r=g3point(x);$('g3-y-value').textContent=y;$('g3-point').setAttribute('cx',114+56*x);$('g3-point').setAttribute('cy',122-28*y);$('g3-point-result').textContent='('+x+', '+y+') '+(r.a?'∈':'∉')+' A and '+(r.b?'∈':'∉')+' B. '+(r.a&&!r.b?'A counterexample to A ⊆ B.':r.a&&r.b?'This point belongs to both sets.':'This point belongs to neither set.')}
 $('g3-x').onchange=g3plane;$('g3-y').oninput=g3plane;
 function g3open(g){g3eqReset();$('g3-depth').value=1;g3depth();$('g3-chain-example').value='3';g3chain();$('g3-x').value='0';$('g3-y').value='0';g3plane();$('g3-evidence-count').textContent=(g.learnerTurns||0)+' learner messages · '+(g.tutorExcerptCount||0)+' original tutor excerpts';$('g3-a').value='pair';g3reset();$('g3-reflection').textContent=typeof g.pocketReflection==='string'?g.pocketReflection:'';$('g3-reflection-box').hidden=!$('g3-reflection').textContent}
+
+/* G04 uses only generic set models; personal evidence remains in private archive. */
+const g4objects=[[],[[]],[[[]]],[1],[1,2],[[1]],[[1],[2]],[[],[[]]],[1,2,3],[[1,2,3]]];
+function g4powers(a){return Array.from({length:2**a.length},(_,mask)=>a.filter((_,i)=>mask&(1<<i)))}
+function g4box(a){if(!Array.isArray(a))return el('span',String(a),'g4atom');const d=el('div',undefined,'g4set');if(!a.length)d.append(el('span','empty','g4empty'));else a.forEach(x=>d.append(g4box(x)));return d}
+function g4setVerdict(node,title,yes,reason){node.replaceChildren(el('strong',title+' · '+(yes?'TRUE':'FALSE'),yes?'g4yes':'g4no'),el('span',reason))}
+function g4vessels(){const x=g4objects[+$('g4-left').value],a=g4objects[+$('g4-right').value];for(const [name,o] of [['left',x],['right',a]]){$('g4-'+name+'-fmt').textContent=g3fmt(o);$('g4-'+name+'-box').replaceChildren(g4box(o));$('g4-'+name+'-count').textContent=o.length+' immediate member'+(o.length===1?'':'s')}const m=g3has(x,a),s=g3incl(x,a),missing=x.filter(v=>!g3has(v,a));g4setVerdict($('g4-member'),'X ∈ A',m,m?'The entire X occurs as an immediate member.':'The entire X is not an immediate member.');g4setVerdict($('g4-subset'),'X ⊆ A',s,s?(x.length?'Every immediate member of X occurs in A.':'X is empty: no member can violate inclusion.'):'Missing from A: '+missing.map(g3fmt).join(', '))}
+for(const id of ['g4-left','g4-right']){const select=$ (id);select.replaceChildren(...g4objects.map((x,i)=>{const o=el('option',g3fmt(x));o.value=i;return o}));select.onchange=g4vessels}
+$('g4-empty-case').onclick=()=>{$('g4-left').value=0;$('g4-right').value=0;g4vessels()};
+$('g4-both-case').onclick=()=>{$('g4-left').value=1;$('g4-right').value=7;g4vessels()};
+let g4chainSelected=0;
+function g4chainData(n){const a=[];let s=[];for(let i=0;i<n;i++){a.push(s);s=[s]}return a}
+function g4chain(){const n=+$('g4-n').value,a=g4chainData(n);g4chainSelected=Math.min(g4chainSelected,n-1);$('g4-n-value').textContent=n;$('g4-chain-fmt').textContent='A = '+g3fmt(a);$('g4-chain-buttons').replaceChildren(...a.map((v,i)=>{const b=el('button','s'+i+' = '+g3fmt(v),'g4chip');b.setAttribute('aria-pressed',String(i===g4chainSelected));b.onclick=()=>{g4chainSelected=i;g4chain();$('g4-chain-buttons').children[i].focus()};return b}));const i=g4chainSelected;$('g4-chain-proof').replaceChildren(el('strong','s'+i+' ⊆ A'),el('p',i===0?'The empty set is a subset of every set.':'Its sole immediate member is s'+(i-1)+' = '+g3fmt(a[i-1])+', which occurs in A.'),el('small','Therefore s'+i+' ∈ P(A). All '+n+' objects satisfy this condition.'))}
+$('g4-n').oninput=g4chain;
+function g4size(){const n=+$('g4-size-n').value,p=2**n;$('g4-size-value').textContent=n;$('g4-size-a').textContent=n;$('g4-size-p').textContent=p;$('g4-meter-a').style.width=100*n/p+'%';$('g4-meter-p').style.width='100%';$('g4-size-proof').textContent=p+' > '+n+' by '+(p-n)+'. P(A) cannot be a subset of A.'}
+$('g4-size-n').oninput=g4size;
+let g4mode='member',g4selected=0;
+function g4twinData(n,k,mode){const p=g4powers(Array.from({length:n},(_,i)=>i+1)),source=mode==='member'?p:g4powers(p);return source.filter(x=>x.length<=k).sort((a,b)=>a.length-b.length)}
+function g4twins(){const n=+$('g4-base').value,k=+$('g4-limit').value,a=Array.from({length:n},(_,i)=>i+1),p=g4powers(a),v=g4twinData(n,k,g4mode);g4selected=Math.min(g4selected,v.length-1);
+$('g4-mode-member').setAttribute('aria-pressed',String(g4mode==='member'));$('g4-mode-subset').setAttribute('aria-pressed',String(g4mode==='subset'));$('g4-twin-query').textContent='{X '+(g4mode==='member'?'∈':'⊆')+' P('+g3fmt(a)+') : |X| ≤ '+k+'}';$('g4-twin-count').textContent=v.length+' possible X';$('g4-twin-explain').textContent=g4mode==='member'?'Select whole members of P(A) that satisfy the size restriction.':'Construct subsets of the '+p.length+' immediate members of P(A), keeping only those within the size limit.';$('g4-twin-tiles').replaceChildren(...v.map((x,i)=>{const b=el('button',undefined,'g4chip');b.setAttribute('aria-pressed',String(i===g4selected));b.append(el('b',g3fmt(x)),el('small','|X| = '+x.length));b.onclick=()=>{g4selected=i;g4twins();$('g4-twin-tiles').children[i].focus()};return b}));const x=v[g4selected];$('g4-twin-detail').replaceChildren(el('strong','X = '+g3fmt(x)+' · '+x.length+' immediate member'+(x.length===1?'':'s')),el('p',g4mode==='member'?'X itself is one element of P(A).':x.length?'Each immediate member of X is an element of P(A): '+x.map(g3fmt).join(', ')+'.':'No immediate member of X can violate inclusion. ∅ qualifies.'),g4box(x));$('g4-twin-full').textContent=g3fmt(v)}
+$('g4-mode-member').onclick=()=>{g4mode='member';g4selected=0;g4twins()};$('g4-mode-subset').onclick=()=>{g4mode='subset';g4selected=0;g4twins()};for(const id of ['g4-base','g4-limit'])$(id).onchange=()=>{g4selected=0;g4twins()};
+const g4questions=[['∅ ⊆ ∅',true,'There is no element of ∅ that can violate inclusion.'],['∅ ∈ ∅',false,'The empty set contains no members.'],['|{{1,2,3}}| = 1',true,'The entire inner set is one immediate member.'],['{∅} ⊆ {1,2}',false,'Its sole member ∅ does not belong to {1,2}.'],['{∅} ∈ P({1,2})',false,'The singleton {∅} is not a subset of {1,2}.'],['{∅} ⊆ P({1,2})',true,'Its sole member ∅ belongs to every power set.'],['P(A) ⊆ A for some finite A',false,'Every finite power set has more elements than its original set.']];
+let g4qi=0,g4score=0,g4answered=false;
+function g4qdraw(){$('g4-q-index').textContent='Question '+(g4qi+1)+' / '+g4questions.length;$('g4-q-score').textContent='Correct: '+g4score;$('g4-q-text').textContent=g4questions[g4qi][0];$('g4-q-feedback').textContent='Make your prediction.';$('g4-q-true').disabled=false;$('g4-q-false').disabled=false;$('g4-q-next').disabled=true;$('g4-q-next').textContent=g4qi===g4questions.length-1?'Finish':'Next →';g4answered=false}
+function g4answer(v){if(g4answered)return;g4answered=true;const q=g4questions[g4qi],ok=v===q[1];if(ok)g4score++;$('g4-q-score').textContent='Correct: '+g4score;$('g4-q-feedback').textContent=(ok?'Correct. ':'Not quite. ')+q[2];$('g4-q-true').disabled=true;$('g4-q-false').disabled=true;$('g4-q-next').disabled=false}
+$('g4-q-true').onclick=()=>g4answer(true);$('g4-q-false').onclick=()=>g4answer(false);$('g4-q-next').onclick=()=>{if(!g4answered)return;if(g4qi+1<g4questions.length){g4qi++;g4qdraw()}else{$('g4-q-feedback').textContent='Review complete: '+g4score+' / '+g4questions.length+'. Restart whenever you want to practise.';$('g4-q-next').disabled=true}};$('g4-q-reset').onclick=()=>{g4qi=0;g4score=0;g4qdraw()};
+function g4open(){$('g4-left').value=0;$('g4-right').value=4;g4vessels();$('g4-n').value=3;g4chainSelected=0;g4chain();$('g4-size-n').value=3;g4size();$('g4-base').value=3;$('g4-limit').value=1;g4mode='member';g4selected=0;g4twins();g4qi=0;g4score=0;g4qdraw()}
+
 function transcript(t){
- const start=t.search(/^\d{2,} \| (?:Learner|Tutor|Opening scenario)/m),auditAt=t.lastIndexOf('POST-SESSION AUDIT AND SOURCE NOTES'),end=auditAt>=start&&auditAt>=0?auditAt:t.length;if(start<0)throw Error('Archive format is unavailable.');
+ const pattern=/^\d{2,} (?:\| (?:Learner|Tutor|Opening scenario)|(?:Learner|Tutor) \[)/gm;
+ const hits=[...t.matchAll(pattern)],start=hits.length?hits[0].index:-1;
+ if(start<0)throw Error('Archive format is unavailable.');
+ const auditMarkers=['POST-SESSION AUDIT AND SOURCE NOTES','CLOSURE AUDIT:'];
+ const ends=auditMarkers.map(m=>t.lastIndexOf(m)).filter(i=>i>start),end=ends.length?Math.min(...ends):t.length;
  $('scope').textContent=t.slice(0,start).trim();$('audit').textContent=end<t.length?t.slice(end).trim():'No separate post-session audit recorded yet.';
- entries=t.slice(start,end).split(/(?=^\d{2,} \| (?:Learner|Tutor|Opening scenario))/m).filter(x=>x.trim()).map(x=>{const at=x.indexOf('\n'),label=x.slice(0,at),body=x.slice(at+1).trim();return{label,body,role:label.includes('| Learner')?'learner':'tutor'}});
+ const list=hits.filter(m=>m.index<end);
+ entries=list.map((m,i)=>{const chunk=t.slice(m.index,i+1<list.length?list[i+1].index:end).trim(),at=chunk.indexOf('\n'),label=at<0?chunk:chunk.slice(0,at),body=at<0?'':chunk.slice(at+1).trim();return{label,body,role:/^\d{2,} (?:\| )?Learner\b/.test(label)?'learner':'tutor'}});
  render();
 }
 function render(){const q=$('search').value.toLowerCase().trim(),role=$('role').value,match=entries.filter(e=>(role==='all'||e.role===role)&&(!q||(e.label+' '+e.body).toLowerCase().includes(q)));$('matches').textContent=match.length+' / '+entries.length+' entries';const frag=document.createDocumentFragment();for(const e of match){const block=el('article',undefined,'entry');block.dataset.role=e.role;const marker='Original tutor text (verbatim excerpts;';const cut=e.body.indexOf(marker);block.append(el('h3',e.label),el('p',cut<0?e.body:e.body.slice(0,cut).trim()));if(cut>=0){const details=el('details',undefined,'g3original');const line=e.body.indexOf('\n',cut);details.append(el('summary','Original tutor wording (excerpt)'),el('p',line<0?e.body.slice(cut):e.body.slice(line+1)));block.append(details)}frag.append(block)}$('entries').replaceChildren(frag)}
@@ -439,7 +533,7 @@ function genesisMenuUpdate(){
 }
 function genesisMenuSchedule(){if(!genesisMenuFrame)genesisMenuFrame=requestAnimationFrame(()=>{genesisMenuFrame=0;genesisMenuUpdate()})}
 function genesisMenuSelect(id){
- genesisMenuTarget=id==='G01'?$('investigation').closest('.panel'):document.querySelector('.g2hero[data-investigation="'+(id==='G02'?'G02':'G03')+'"] .g2nav');
+ genesisMenuTarget=id==='G01'?$('investigation').closest('.panel'):document.querySelector('.g2hero[data-investigation="'+(['G02','G03','G04'].includes(id)?id:'G03')+'"] .g2nav');
  if(!genesisMenuTarget||genesisMenuTarget.closest('[hidden]'))genesisMenuTarget=$('investigation').closest('.panel');
  genesisMenuSchedule();
 }
@@ -470,8 +564,8 @@ async function open(){
  for(const section of document.querySelectorAll('[data-investigation]'))section.hidden=section.dataset.investigation!==g.id;
  genesisMenuSelect(g.id);
  $('dialogueTitle').textContent=g.id+' dialogue and evidence';
- $('dialogueScope').textContent=g.id==='G03'?'Learner replies are preserved verbatim from available context. Open the original tutor wording beneath each available entry; omitted passages are marked. Editorial summaries remain for all tutor entries. The audit distinguishes assistance from learner discovery.':g.id==='G02'?'Learner replies are preserved verbatim from available context; tutor interventions are editorial summaries. The audit distinguishes learner discoveries from supplied formal proof.':g.id==='G04'?"Learner replies are preserved verbatim from available context; tutor interventions are labeled excerpts or editorial summaries. The general proof remains subject to the current private record. Original chat widgets are not reproduced.":'Preserved learner words, tutor interventions, proof record and audit. Original chat widgets are reconstructed above; the archival text retains its documented limitations.';
- $('search').value='';$('role').value='all';transcript(g.transcript);if(g.id==='G01'){flock();draw(90,90)}if(g.id==='G02'){g2notes(g.notes||'Notes not yet saved.');g2city();g2part();g2draw();g2diagonal();g2strings();}if(g.id==='G03'){g3open(g)}else{$('g3-reflection').textContent='';$('g3-reflection-box').hidden=true;}
+ $('dialogueScope').textContent=g.id==='G03'?'Learner replies are preserved verbatim from available context. Open the original tutor wording beneath each available entry; omitted passages are marked. Editorial summaries remain for all tutor entries. The audit distinguishes assistance from learner discovery.':g.id==='G02'?'Learner replies are preserved verbatim from available context; tutor interventions are editorial summaries. The audit distinguishes learner discoveries from supplied formal proof.':g.id==='G04'?"Learner replies are preserved verbatim from available context; tutor interventions are labeled excerpts or editorial summaries. The six completed chapters and source-based transfer are recorded with their actual assistance. Original chat widgets are reconstructed as retrospective labs, not verbatim UI.":'Preserved learner words, tutor interventions, proof record and audit. Original chat widgets are reconstructed above; the archival text retains its documented limitations.';
+ $('search').value='';$('role').value='all';transcript(g.transcript);if(g.id==='G01'){flock();draw(90,90)}if(g.id==='G02'){g2notes(g.notes||'Notes not yet saved.');g2city();g2part();g2draw();g2diagonal();g2strings();}if(g.id==='G04'){g4open()}if(g.id==='G03'){g3open(g)}else{$('g3-reflection').textContent='';$('g3-reflection-box').hidden=true;}
  }
  select.onchange=()=>{show(select.value);history.replaceState(null,'','?id='+encodeURIComponent(select.value))};
  show(new URLSearchParams(location.search).get('id')||records[records.length-1].id);$('loading').hidden=true;$('content').hidden=false;genesisMenuSchedule();
