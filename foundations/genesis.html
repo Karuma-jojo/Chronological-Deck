@@ -106,6 +106,24 @@ main{max-width:1000px;padding-inline:clamp(12px,3vw,30px)}
 @media(max-width:560px){.g4grid{grid-template-columns:1fr}.g4tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.g4chip,.g4meter i{transition:none}}
 
+
+/* G05: numbers as sets. Scoped to preserve other investigations. */
+.g5hero{background:linear-gradient(125deg,#132c40,#233e58 58%,#3f5262)}.g5hero:after{content:"∅";color:#eacb7e20;right:0;top:-40px}.g5hero .g2equation{color:#f5d796}
+.g5lab{scroll-margin-top:16px}.g5lab .eyebrow{font-weight:700;color:#176c69}.g5grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:12px}
+.g5card{min-width:0;padding:16px;border:1px solid #dbe5df;border-radius:16px;background:#f6faf7}
+.g5card h3{margin:0 0 10px}.g5formula{font:500 clamp(18px,4vw,25px)/1.5 Source,Georgia,serif;overflow-wrap:anywhere}
+.g5shelf{display:flex;flex-wrap:wrap;align-items:center;gap:7px;border:2px solid #388c7d;border-radius:13px;padding:10px;min-height:58px;background:white;margin:8px 0}
+.g5piece{display:inline-flex;align-items:center;justify-content:center;border:1px solid #bcd4c8;background:#e4f2e9;color:#174b3c;border-radius:9px;min-width:38px;min-height:38px;padding:5px 8px;font-weight:600;font-variant-numeric:tabular-nums}
+.g5piece.fresh{background:#ffedc8;border:2px solid #a46c20;color:#754911}.g5piece.out{background:#f2f4f3;border-style:dashed;color:#718078}.g5piece[aria-pressed=true]{outline:2px solid #1b517a;outline-offset:2px}
+.g5nested{border:2px solid #7085ac;background:#edf0f9;border-radius:10px;padding:8px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-height:40px;max-width:100%}
+.g5count{font:600 clamp(32px,7vw,52px)/1 Source,Georgia,serif;color:#175744}.g5count small{font:14px DM,system-ui}.g5legend{font-size:12px;color:#52655e}
+.g5tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:7px;margin:10px 0}.g5tiles button{font-size:14px;overflow-wrap:anywhere;padding:8px 5px}.g5tiles button[aria-pressed=true]{background:#dceee5;border:2px solid #197b6a}
+.g5steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}.g5steps div{border:1px solid #d8e3db;background:#f8faf8;border-radius:10px;padding:9px;text-align:center;font-size:12px}.g5steps .active{border:2px solid #ad752a;background:#fff2d8;color:#71470a}
+.g5plot{display:block;width:100%;height:auto;background:#f8faf8;border-radius:12px;border:1px solid #dce5de}.g5quiz{background:#edf5ef;border-radius:15px;padding:16px}.g5quiz .row{margin:12px 0}
+.g5result{padding:10px 0;border-top:1px solid #dbe5dd;display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}.g5result b{font-variant-numeric:tabular-nums}
+.g5lab button:focus-visible{outline-offset:3px}.g5lab input[type=range]{margin:6px 0 12px}
+@media(max-width:450px){.g5steps{grid-template-columns:1fr}.g5steps div{text-align:left}.g5tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.g5piece.fresh{animation:g5arrive .3s ease-out}@keyframes g5arrive{from{opacity:.3;transform:scale(.8)}to{opacity:1;transform:scale(1)}}}
 </style>
 </head>
 <body><main>
@@ -302,6 +320,45 @@ main{max-width:1000px;padding-inline:clamp(12px,3vw,30px)}
 <div class="hint">If B = {1}, B ∈ C means {1} ∈ C, not 1 ∈ C. Preserve the braces when substituting. To use A ⊆ B in a proof, restate it before constructing B: every element of A must also belong to B.</div>
 <div id="g3-reflection-box" hidden><h3>Private learner reflection</h3><p class="g3private" id="g3-reflection"></p></div>
 </section>
+
+<section class="panel g2hero g5hero" data-investigation="G05" hidden>
+<div class="eyebrow">Genesis 005 / Visual casebook</div><h2>Numbers from<br>Nothing.</h2><p>Begin with the empty set. Build a number, add its whole structure as a new member, and discover how membership becomes order.</p>
+<div class="g2equation">0 = ∅ &nbsp; → &nbsp; S(n) = n ∪ {n}</div>
+<nav class="g2nav" aria-label="G05 chapter menu"><a href="#g5-builder">01 Number builder</a><a href="#g5-machine">02 Successor machine</a><a href="#g5-compare">03 Object atlas</a><a href="#g5-order">04 Order</a><a href="#g5-equality">05 Rare equality</a><a href="#g5-recall">06 Recall</a><a href="#g5-history">History & proof</a><a href="#g2-evidence">Evidence</a></nav></section>
+<section class="panel g5lab" id="g5-builder" data-investigation="G05" hidden>
+<div class="eyebrow">Laboratory 01 · Number builder</div><h2>A number is a shelf of all its predecessors.</h2><p>Move the slider, then tap any member to inspect the set it abbreviates. Each tile represents a whole mathematical object, not a flattened list.</p>
+<label for="g5-n">Current number: <b id="g5-n-value">3</b></label><input type="range" min="0" max="6" value="3" id="g5-n">
+<div class="g5grid"><div class="g5card"><small>Set representing the number</small><div class="g5formula" id="g5-n-formula"></div><div class="g5shelf" id="g5-n-shelf"></div><p id="g5-member-detail" aria-live="polite"></p></div><div class="g5card"><small>Cardinality · count immediate members</small><div class="g5count" id="g5-n-count"></div><p>The bars |n| ask for size, not the list of members. Here the finite cardinal is represented by the same finite ordinal: |n| = n. Equal objects in this convention, different roles.</p></div></div>
+<details><summary>Expand the actual empty-set notation (0–4)</summary><p>0 = ∅</p><p>1 = {∅}</p><p>2 = {∅, {∅}}</p><p>3 = {∅, {∅}, {∅, {∅}}}</p><p>4 = 3 ∪ {3}. Expand each numeral using its definition. The shorthand is exact, not an approximation.</p></details>
+</section>
+<section class="panel g5lab" id="g5-machine" data-investigation="G05" hidden>
+<div class="eyebrow">Laboratory 02 · Successor machine</div><h2>Don't copy the contents. Add the package.</h2><p>Run a three-step construction. Contrast N ∪ N with N ∪ {N}.</p><div class="row"><button id="g5-machine-minus">−</button><b id="g5-machine-n">3</b><button id="g5-machine-plus">+</button><button id="g5-machine-reset">Reset to ∅</button></div>
+<div class="g5steps" id="g5-machine-steps"><div>1 · Original set</div><div>2 · Wrap the entire set</div><div>3 · Take the union</div></div>
+<div class="g5grid"><div class="g5card"><h3 id="g5-machine-title"></h3><div id="g5-machine-visual"></div><p class="g5formula" id="g5-machine-formula"></p></div><div class="g5card"><h3>Immediate member count</h3><div class="g5count" id="g5-machine-count"></div><p id="g5-machine-note" aria-live="polite"></p></div></div>
+<div class="row" style="margin-top:12px"><button id="g5-machine-step" class="primary">Next step →</button><button id="g5-machine-wrong">Try N ∪ N instead</button></div>
+<details><summary>Why does this never stall for the constructed numbers?</summary><p>For any finite set X, |X ∪ {X}| increases by one iff X ∉ X. Starting at 0, inductively suppose n has n distinct predecessors with sizes 0 through n−1. None equals n, since their sizes differ. Thus n ∉ n and the next set adds exactly one distinct object. This establishes the size and predecessor pattern together, without circularly assuming it for all n.</p></details>
+</section>
+<section class="panel g5lab" id="g5-compare" data-investigation="G05" hidden>
+<div class="eyebrow">Laboratory 03 · Object atlas</div><h2>Five expressions. Different jobs.</h2><p>Keep the number, singleton, successor, cardinality and power set separate. Choose n and inspect all five at once.</p>
+<label for="g5-compare-n">n = <b id="g5-compare-value">3</b></label><input type="range" id="g5-compare-n" min="0" max="4" value="3">
+<div class="g5grid" id="g5-compare-cards"></div><div class="g5card" style="margin-top:12px"><h3>Power-set inspector</h3><p>Each tile is one subset of n. Tap it to see its immediate contents.</p><div class="g5tiles" id="g5-power-tiles"></div><div id="g5-power-detail" aria-live="polite"></div></div>
+<div class="hint"><b>Role ≠ representation.</b> n is the current ordinal, {n} is its singleton, S(n) is the next ordinal, |n| measures size, and P(n) collects all subsets. Finite cardinals are identified with finite ordinals in this convention, so |n| = n literally; this does not make the expressions interchangeable for arbitrary sets.</div>
+</section>
+<section class="panel g5lab" id="g5-order" data-investigation="G05" hidden>
+<div class="eyebrow">Laboratory 04 · Order without arithmetic</div><h2>The smaller number lives inside the larger.</h2><div class="g5grid"><label for="g5-a">a = <b id="g5-a-value">2</b><input type="range" id="g5-a" min="0" max="7" value="2"></label><label for="g5-b">b = <b id="g5-b-value">4</b><input type="range" id="g5-b" min="0" max="7" value="4"></label></div>
+<div class="g5grid"><div class="g5card"><div class="g5formula" id="g5-a-formula"></div><div class="g5shelf" id="g5-a-shelf"></div></div><div class="g5card"><div class="g5formula" id="g5-b-formula"></div><div class="g5shelf" id="g5-b-shelf"></div><small>Amber tile: the entire object a, if it occurs in b.</small></div></div><div class="g5card" id="g5-order-results" aria-live="polite" style="margin-top:12px"></div>
+<details><summary>Proof recall</summary><p>b contains precisely its earlier numbers, so a ∈ b iff a &lt; b. Each successor is a proper superset; transitivity gives a ⊊ b for a &lt; b. Conversely equality is not proper inclusion, and a &gt; b would force b ⊊ a, a contradiction. Therefore a &lt; b iff a ∈ b iff a ⊊ b. This equivalence is special to these numbers, not arbitrary sets.</p></details>
+</section>
+<section class="panel g5lab" id="g5-equality" data-investigation="G05" hidden>
+<div class="eyebrow">Laboratory 05 · Final transfer</div><h2>When does successor equal power set?</h2><p>Predict whether the actual sets match, then move the slider. A size mismatch proves inequality; equal sizes alone do not prove equality.</p><label for="g5-eq-n">n = <b id="g5-eq-value">2</b></label><input type="range" id="g5-eq-n" min="0" max="8" value="2">
+<div class="g5grid"><div class="g5card"><small>|S(n)| = n+1</small><div class="g5count" id="g5-eq-s"></div><div class="g4meter"><i id="g5-eq-bar-s"></i></div></div><div class="g5card"><small>|P(n)| = 2ⁿ</small><div class="g5count" id="g5-eq-p"></div><div class="g4meter amber"><i id="g5-eq-bar-p"></i></div></div></div>
+<svg id="g5-chart" class="g5plot" viewBox="0 0 340 210" role="img" aria-label="Linear and exponential cardinality curves; selected number highlighted"></svg><p class="g5legend">Teal: successor size. Amber: power-set size. Linear vertical scale, 0–256.</p><div class="hint" id="g5-eq-result" aria-live="polite"></div>
+<details><summary>Prove the complete answer</summary><p>P(0) = {∅} = 1 = S(0); P(1) = {∅,{∅}} = 2 = S(1). These are set equalities, not merely equal sizes. At n=2, 4&gt;3. Increasing n by one adds 2ⁿ to the power-set size and 1 to successor size. The gap increases for all n≥2. Therefore S(n)=P(n) iff n=0 or 1.</p></details>
+</section>
+<section class="panel g5lab" id="g5-recall" data-investigation="G05" hidden>
+<div class="eyebrow">Laboratory 06 · Active recall</div><h2>Predict first. Reveal second.</h2><p>Local review only; this does not change your official assessment.</p><div class="g5quiz"><div class="row between"><small id="g5-q-index"></small><small id="g5-q-score"></small></div><div class="g5formula" id="g5-q-text"></div><div id="g5-q-choices" class="row"></div><div class="hint" id="g5-q-feedback" aria-live="polite">Choose an answer before viewing the explanation.</div><div class="row"><button id="g5-q-next" disabled>Next →</button><button id="g5-q-reset">Restart</button></div></div>
+</section>
+<section class="panel g5lab" id="g5-history" data-investigation="G05" hidden><div class="eyebrow">Historical and formal consolidation</div><h2>Von Neumann's construction, 1923</h2><p>Von Neumann identified ordinals with the sets of their predecessors; the finite instances are precisely these number-sets. Our classroom narrative was fictional. The actual historical account is documented in <a href="https://plato.stanford.edu/entries/zermelo-set-theory/" target="_blank" rel="noopener">Stanford Encyclopedia of Philosophy: Zermelo’s Axiomatization of Set Theory</a>.</p><p>Source grounding: Hammack, <i>Book of Proof</i>, §1.1 (sets and cardinality), §1.4 (power sets). The successor/power-set equality challenge is tutor-authored, not quoted from Hammack.</p><div class="hint">Retrospective reconstruction, not an independent mastery certificate. See the private dialogue for actual assistance and proof attribution.</div></section>
 <section class="panel" id="g2-evidence">
 <div class="eyebrow">Private evidence</div><h2 id="dialogueTitle">Investigation dialogue</h2>
 <p id="dialogueScope"></p>
@@ -510,6 +567,53 @@ function g4answer(v){if(g4answered)return;g4answered=true;const q=g4questions[g4
 $('g4-q-true').onclick=()=>g4answer(true);$('g4-q-false').onclick=()=>g4answer(false);$('g4-q-next').onclick=()=>{if(!g4answered)return;if(g4qi+1<g4questions.length){g4qi++;g4qdraw()}else{$('g4-q-feedback').textContent='Review complete: '+g4score+' / '+g4questions.length+'. Restart whenever you want to practise.';$('g4-q-next').disabled=true}};$('g4-q-reset').onclick=()=>{g4qi=0;g4score=0;g4qdraw()};
 function g4open(){$('g4-left').value=0;$('g4-right').value=4;g4vessels();$('g4-n').value=3;g4chainSelected=0;g4chain();$('g4-size-n').value=3;g4size();$('g4-base').value=3;$('g4-limit').value=1;g4mode='member';g4selected=0;g4twins();g4qi=0;g4score=0;g4qdraw()}
 
+
+/* G05 generic finite-ordinal labs. No learner data in public source. */
+const g5range=n=>Array.from({length:n},(_,i)=>i);
+const g5ord=n=>n===0?'∅':'{'+g5range(n).join(', ')+'}';
+const g5fmt=s=>s.length?'{'+s.join(', ')+'}':'∅';
+function g5parts(n){const a=g5range(n);return Array.from({length:2**n},(_,mask)=>a.filter((_,i)=>mask&(1<<i)))}
+function g5shelf(node,values,highlight=-1,inspect=null){node.replaceChildren();if(!values.length){node.append(el('span','∅ · no members','g4empty'));return}values.forEach(v=>{const b=el(inspect?'button':'span',v,'g5piece'+(v===highlight?' fresh':''));if(inspect){b.setAttribute('aria-pressed',String(v===highlight));b.onclick=()=>inspect(v)}node.append(b)})}
+let g5chosen=0;
+function g5builder(){const n=+$('g5-n').value;g5chosen=Math.min(g5chosen,n-1);if(n>0)g5chosen=Math.max(0,g5chosen);$('g5-n-value').textContent=n;$('g5-n-formula').textContent=n+' = '+g5ord(n);$('g5-n-count').textContent='|'+n+'| = '+n;g5shelf($('g5-n-shelf'),g5range(n),g5chosen,k=>{g5chosen=k;g5builder();$('g5-n-shelf').children[k].focus()});$('g5-member-detail').textContent=n?'Member '+g5chosen+' is the entire set '+g5ord(g5chosen)+', with '+g5chosen+' immediate members.':'Zero is the empty set: no immediate members.'}
+$('g5-n').oninput=g5builder;
+let g5mn=3,g5stage=0,g5wrong=false;
+function g5machine(){const n=g5mn,stage=g5stage;$('g5-machine-n').textContent=n;$('g5-machine-minus').disabled=n===0;$('g5-machine-plus').disabled=n===6;[...$('g5-machine-steps').children].forEach((x,i)=>x.classList.toggle('active',i===stage));const shelf=el('div',undefined,'g5shelf'),values=g5range(n);
+if(stage===1&&!g5wrong){const nested=el('div',undefined,'g5nested');g5shelf(nested,values);shelf.append(nested)}
+else{g5shelf(shelf,values);if(stage===2&&!g5wrong){const nested=el('div',undefined,'g5nested');g5shelf(nested,values);nested.classList.add('g5piece','fresh');if(n===0)shelf.replaceChildren();shelf.append(nested)}}
+$('g5-machine-visual').replaceChildren(shelf);
+const titles=['N · current set','{N} · one package','S(N) · result'];
+$('g5-machine-title').textContent=g5wrong?'N ∪ N · unchanged':titles[stage];
+$('g5-machine-formula').textContent=g5wrong?g5ord(n)+' ∪ '+g5ord(n)+' = '+g5ord(n):stage===0?g5ord(n):stage===1?'{'+g5ord(n)+'}':g5ord(n)+' ∪ {'+g5ord(n)+'} = '+g5ord(n+1);
+$('g5-machine-count').textContent=g5wrong?n:stage===0?n:stage===1?1:n+1;
+$('g5-machine-note').textContent=g5wrong?'Duplicate contents are counted only once.':stage===0?'Each existing member is a whole number-set.':stage===1?'The outer set has one member, even when N is empty.':'All old members survive; the amber package is the entire old set, one new member.';
+$('g5-machine-step').textContent=stage===2||g5wrong?'Start again':'Next step →'}
+function g5mreset(n){g5mn=n;g5stage=0;g5wrong=false;g5machine()}
+$('g5-machine-minus').onclick=()=>g5mreset(Math.max(0,g5mn-1));$('g5-machine-plus').onclick=()=>g5mreset(Math.min(6,g5mn+1));$('g5-machine-reset').onclick=()=>g5mreset(0);$('g5-machine-step').onclick=()=>{if(g5wrong||g5stage===2){g5stage=0;g5wrong=false}else g5stage++;g5machine()};$('g5-machine-wrong').onclick=()=>{g5stage=2;g5wrong=true;g5machine()};
+let g5pick=0;
+function g5compare(){const n=+$('g5-compare-n').value,p=g5parts(n);g5pick=Math.min(g5pick,p.length-1);$('g5-compare-value').textContent=n;const cards=[['n','Current number-set',g5ord(n),'|n| = '+n,g5range(n)],['{n}','Singleton containing n','{'+g5ord(n)+'}','|{n}| = 1',[n]],['S(n)','Successor',g5ord(n+1),'|S(n)| = '+(n+1),g5range(n+1)],['|n|','Cardinality of n',String(n),'Count, not a new collection',null],['P(n)','All subsets of n','{'+p.map(g5fmt).join(', ')+'}','|P(n)| = '+p.length,null]];
+$('g5-compare-cards').replaceChildren(...cards.map(([symbol,role,formula,count,values])=>{const d=el('div',undefined,'g5card');d.append(el('h3',symbol),el('small',role),el('p',formula,'g5formula'));if(values){const shelf=el('div',undefined,'g5shelf');g5shelf(shelf,values,symbol==='S(n)'?n:-1);d.append(shelf)}d.append(el('strong',count));return d}));
+$('g5-power-tiles').replaceChildren(...p.map((s,i)=>{const b=el('button',g5fmt(s));b.setAttribute('aria-pressed',String(i===g5pick));b.onclick=()=>{g5pick=i;g5compare();$('g5-power-tiles').children[i].focus()};return b}));const shelf=el('div',undefined,'g5shelf');g5shelf(shelf,p[g5pick]);$('g5-power-detail').replaceChildren(el('b','Subset X = '+g5fmt(p[g5pick])+' · |X| = '+p[g5pick].length),shelf,el('small','X ∈ P(n) because every immediate member of X belongs to n.'))}
+$('g5-compare-n').oninput=()=>{g5pick=0;g5compare()};
+function g5orderData(a,b){return {member:a<b,proper:a<b,inclusion:a<=b,union:Math.max(a,b),intersection:Math.min(a,b),diff:g5range(a).filter(k=>k>=b)}}
+function g5order(){const a=+$('g5-a').value,b=+$('g5-b').value,r=g5orderData(a,b);$('g5-a-value').textContent=a;$('g5-b-value').textContent=b;$('g5-a-formula').textContent='a = '+g5ord(a);$('g5-b-formula').textContent='b = '+g5ord(b);g5shelf($('g5-a-shelf'),g5range(a));g5shelf($('g5-b-shelf'),g5range(b),a);
+const rows=[['a ∈ b',r.member?'True':'False'],['a ⊊ b',r.proper?'True':'False'],['a ⊆ b',r.inclusion?'True':'False'],['a < b',r.member?'True':'False'],['a ∪ b',r.union+' = '+g5ord(r.union)],['a ∩ b',r.intersection+' = '+g5ord(r.intersection)],['a ∖ b',g5fmt(r.diff)]];
+$('g5-order-results').replaceChildren(...rows.map(([l,v])=>{const d=el('div',undefined,'g5result');d.append(el('span',l),el('b',v,v==='True'?'g4yes':v==='False'?'g4no':''));return d}))}
+$('g5-a').oninput=g5order;$('g5-b').oninput=g5order;
+function g5eq(n){return {s:n+1,p:2**n,equal:n===0||n===1}}
+function g5equality(){const n=+$('g5-eq-n').value,r=g5eq(n);$('g5-eq-value').textContent=n;$('g5-eq-s').textContent=r.s;$('g5-eq-p').textContent=r.p;$('g5-eq-bar-s').style.width=100*r.s/Math.max(r.s,r.p)+'%';$('g5-eq-bar-p').style.width=100*r.p/Math.max(r.s,r.p)+'%';$('g5-eq-result').textContent=r.equal?(n===0?'Both sets are {∅}, i.e. 1.':'Both sets are {0,1}, i.e. 2.'):'Different cardinalities: '+r.p+' − '+r.s+' = '+(r.p-r.s)+'. The sets cannot be equal.';
+const svg=$('g5-chart'),ns='http://www.w3.org/2000/svg',x=k=>34+k*36,y=v=>177-155*v/256;svg.replaceChildren();const add=(tag,attrs,t)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(t!==undefined)e.textContent=t;svg.append(e)};
+for(const v of [0,64,128,192,256]){add('line',{x1:34,y1:y(v),x2:322,y2:y(v),stroke:'#dce5de'});add('text',{x:29,y:y(v)+4,'text-anchor':'end','font-size':10,fill:'#53655e'},v)}
+for(let k=0;k<=8;k++)add('text',{x:x(k),y:194,'text-anchor':'middle','font-size':11,fill:'#53655e'},k);
+add('line',{x1:x(n),x2:x(n),y1:22,y2:177,stroke:'#7a8984','stroke-dasharray':'4 3'});
+for(const [fn,color] of [[k=>k+1,'#258b78'],[k=>2**k,'#b47b2b']]){add('polyline',{points:g5range(9).map(k=>x(k)+','+y(fn(k))).join(' '),fill:'none',stroke:color,'stroke-width':2.5});add('circle',{cx:x(n),cy:y(fn(n)),r:5,fill:color,stroke:'white','stroke-width':1.5})}}
+$('g5-eq-n').oninput=g5equality;
+const g5quiz=[['What is S(0)?',['∅','{∅}','{∅,{∅}}'],1,'∅ ∪ {∅} = {∅}.'],['What is |{3}|?',['1','3','4'],0,'The outer singleton contains the whole ordinal 3 as one member.'],['Which union creates the next number?',['n ∪ n','n ∪ {n}','n ∪ S(n)'],1,'n ∪ n repeats the contents; n ∪ S(n) assumes the output.'],['What must be false for |N ∪ {N}| to increase?',['N ⊆ N','N ∈ N','∅ ⊆ N'],1,'If N already belongs to itself, adding it is a duplicate.'],['For von Neumann naturals, 3 ∈ 5 means…',['3 < 5','3 = 5','3 > 5'],0,'5 contains exactly the earlier numbers.'],['What is |P(3)|?',['3','4','8'],2,'Every one of three members may be chosen or excluded.'],['If two finite sets have the same cardinality, must they be equal?',['Yes','No'],1,'Equal sizes do not establish equal members.'],['When does S(n)=P(n)?',['Only 0','0 and 1','Every n'],1,'The sets match explicitly for 0 and 1; sizes differ thereafter.']];
+let g5qi=0,g5score=0,g5answered=false;
+function g5qdraw(){const q=g5quiz[g5qi];g5answered=false;$('g5-q-index').textContent='Question '+(g5qi+1)+' / '+g5quiz.length;$('g5-q-score').textContent='Correct: '+g5score;$('g5-q-text').textContent=q[0];$('g5-q-feedback').textContent='Choose an answer before viewing the explanation.';$('g5-q-next').disabled=true;$('g5-q-next').textContent=g5qi===g5quiz.length-1?'Finish':'Next →';$('g5-q-choices').replaceChildren(...q[1].map((v,i)=>{const b=el('button',v);b.onclick=()=>{if(g5answered)return;g5answered=true;const ok=i===q[2];if(ok)g5score++;$('g5-q-score').textContent='Correct: '+g5score;$('g5-q-feedback').textContent=(ok?'Correct. ':'Not quite. ')+q[3];[...$('g5-q-choices').children].forEach(x=>x.disabled=true);$('g5-q-next').disabled=false};return b}))}
+$('g5-q-next').onclick=()=>{if(!g5answered)return;if(g5qi+1<g5quiz.length){g5qi++;g5qdraw()}else{$('g5-q-feedback').textContent='Review complete: '+g5score+' / '+g5quiz.length+'.';$('g5-q-next').disabled=true}};$('g5-q-reset').onclick=()=>{g5qi=0;g5score=0;g5qdraw()};
+function g5open(){$('g5-n').value=3;g5chosen=0;g5builder();g5mreset(3);$('g5-compare-n').value=3;g5pick=0;g5compare();$('g5-a').value=2;$('g5-b').value=4;g5order();$('g5-eq-n').value=2;g5equality();g5qi=0;g5score=0;g5qdraw()}
+
 function transcript(t){
  const pattern=/^\d{2,} (?:\| (?:Learner|Tutor|Opening scenario)|(?:Learner|Tutor) \[)/gm;
  const hits=[...t.matchAll(pattern)],start=hits.length?hits[0].index:-1;
@@ -533,7 +637,7 @@ function genesisMenuUpdate(){
 }
 function genesisMenuSchedule(){if(!genesisMenuFrame)genesisMenuFrame=requestAnimationFrame(()=>{genesisMenuFrame=0;genesisMenuUpdate()})}
 function genesisMenuSelect(id){
- genesisMenuTarget=id==='G01'?$('investigation').closest('.panel'):document.querySelector('.g2hero[data-investigation="'+(['G02','G03','G04'].includes(id)?id:'G03')+'"] .g2nav');
+ genesisMenuTarget=id==='G01'?$('investigation').closest('.panel'):document.querySelector('.g2hero[data-investigation="'+(['G02','G03','G04','G05'].includes(id)?id:'G03')+'"] .g2nav');
  if(!genesisMenuTarget||genesisMenuTarget.closest('[hidden]'))genesisMenuTarget=$('investigation').closest('.panel');
  genesisMenuSchedule();
 }
@@ -565,7 +669,7 @@ async function open(){
  genesisMenuSelect(g.id);
  $('dialogueTitle').textContent=g.id+' dialogue and evidence';
  $('dialogueScope').textContent=g.id==='G03'?'Learner replies are preserved verbatim from available context. Open the original tutor wording beneath each available entry; omitted passages are marked. Editorial summaries remain for all tutor entries. The audit distinguishes assistance from learner discovery.':g.id==='G02'?'Learner replies are preserved verbatim from available context; tutor interventions are editorial summaries. The audit distinguishes learner discoveries from supplied formal proof.':g.id==='G04'?"Learner replies are preserved verbatim from available context; tutor interventions are labeled excerpts or editorial summaries. The six completed chapters and source-based transfer are recorded with their actual assistance. Original chat widgets are reconstructed as retrospective labs, not verbatim UI.":'Preserved learner words, tutor interventions, proof record and audit. Original chat widgets are reconstructed above; the archival text retains its documented limitations.';
- $('search').value='';$('role').value='all';transcript(g.transcript);if(g.id==='G01'){flock();draw(90,90)}if(g.id==='G02'){g2notes(g.notes||'Notes not yet saved.');g2city();g2part();g2draw();g2diagonal();g2strings();}if(g.id==='G04'){g4open()}if(g.id==='G03'){g3open(g)}else{$('g3-reflection').textContent='';$('g3-reflection-box').hidden=true;}
+ $('search').value='';$('role').value='all';transcript(g.transcript);if(g.id==='G01'){flock();draw(90,90)}if(g.id==='G02'){g2notes(g.notes||'Notes not yet saved.');g2city();g2part();g2draw();g2diagonal();g2strings();}if(g.id==='G04'){g4open()}if(g.id==='G05'){g5open()}if(g.id==='G03'){g3open(g)}else{$('g3-reflection').textContent='';$('g3-reflection-box').hidden=true;}
  }
  select.onchange=()=>{show(select.value);history.replaceState(null,'','?id='+encodeURIComponent(select.value))};
  show(new URLSearchParams(location.search).get('id')||records[records.length-1].id);$('loading').hidden=true;$('content').hidden=false;genesisMenuSchedule();
