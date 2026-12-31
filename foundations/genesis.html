@@ -417,6 +417,19 @@ main{max-width:1000px;padding-inline:clamp(12px,3vw,30px)}
 <section class="panel g6lab" id="g6-history" data-investigation="G06" hidden>
 <div class="eyebrow">Historical and source consolidation</div><h2>From a fictional rescue to a real counting principle.</h2><p>The dam scenario is fictional. The formal result is the principle of inclusion–exclusion, a basic enumerative-combinatorics tool. A documented early application is Montmort's card-matching problem, posed in 1708 for the game Treize. It asks about a match between a card's number and the number called as it is turned over. This is an application, not a claim that Montmort invented the general theorem.</p><p><a href="https://mathshistory.st-andrews.ac.uk/Extras/Montmort_Treize/" target="_blank" rel="noopener">MacTutor: Montmort’s Treize</a> · <a href="https://encyclopediaofmath.org/wiki/Inclusion-exclusion_formula" target="_blank" rel="noopener">Encyclopedia of Mathematics: inclusion–exclusion</a> · <a href="https://encyclopediaofmath.org/wiki/Montmort_matching_problem" target="_blank" rel="noopener">Matching problem</a>.</p><p>Textbook grounding: Hammack, <i>Book of Proof</i>, §3.7, pp. 93–95, especially exercise 6. The interactive reconstructions are retrospective learning tools, not an independent-mastery certificate. See private evidence for the actual sequence of discoveries and assistance.</p></section>
 
+<section class="panel g2hero" data-investigation="G07" hidden>
+<div class="eyebrow">Genesis 007 / Visual memory anchors</div><h2>The Thousand Possibilities</h2><p>Revisit a moment, reconstruct the mathematical argument, then test it without the picture. This is a preview of the revision gallery, not the completed G07 casebook.</p>
+<nav class="g2nav" aria-label="G07 chapter menu"><a href="#g7-care-anchor">01 A quiet moment of care</a><a href="#g2-evidence">Evidence</a></nav></section>
+<section class="panel g2stage" id="g7-care-anchor" data-investigation="G07" hidden>
+<div class="eyebrow">Memory anchor 01 · Recall before reveal</div><h2>A quiet moment of care</h2>
+<figure style="margin:16px 0"><img src="./assets/g07-quiet-moment.png" width="1408" height="1056" loading="lazy" decoding="async" alt="Candlelit maritime study. Rika offers Mak water while the rest of the squad looks on fondly. The chalkboard is blank." style="display:block;width:100%;height:auto;border-radius:16px;border:1px solid #dfe5df"><figcaption class="g2caption" style="margin-top:8px">A fictional scene from the row-sum investigation. Use the memory of the moment to retrieve the mathematical reasoning, not merely the result.</figcaption></figure>
+<h3>Reconstruct from memory</h3><p>What happens to the number of possible subsets each time one new ON/OFF switch is added? Why does the sum of an entire Pascal row count those same outcomes? Explain both claims for an arbitrary finite set, including the empty set.</p>
+<p><small>Try aloud or on paper before opening the proof. This review does not update your official progress.</small></p>
+<details><summary>Reveal the proof after attempting</summary><p>Every element can independently be included or excluded. Starting with one empty selection, each additional element extends every existing selection in exactly two distinct ways. After n elements, there are 2ⁿ distinct subsets. Partitioning those same subsets by size k gives C(n,0) + C(n,1) + … + C(n,n) = 2ⁿ. The empty set has one subset, matching 2⁰ = 1.</p></details>
+<h3>Transfer without the picture</h3><p>Close the illustration or look away. A register lists all subsets of six objects. Two new objects arrive. By what factor does the number of subsets change? Explain why, without constructing all the subsets.</p>
+<details><summary>Check your transfer argument</summary><p>The factor is four: each prior subset gives two choices for the first new object, and each of those gives two choices for the second. Hence 2 × 2 = 4, with no missing or repeated subsets.</p></details>
+</section>
+
 <section class="panel" id="g2-evidence">
 <div class="eyebrow">Private evidence</div><h2 id="dialogueTitle">Investigation dialogue</h2>
 <p id="dialogueScope"></p>
@@ -792,7 +805,7 @@ function genesisMenuUpdate(){
 }
 function genesisMenuSchedule(){if(!genesisMenuFrame)genesisMenuFrame=requestAnimationFrame(()=>{genesisMenuFrame=0;genesisMenuUpdate()})}
 function genesisMenuSelect(id){
- genesisMenuTarget=document.querySelector('.g2hero[data-investigation="'+(['G01','G02','G03','G04','G05','G06'].includes(id)?id:'G03')+'"] .g2nav');
+ genesisMenuTarget=document.querySelector('.g2hero[data-investigation="'+(['G01','G02','G03','G04','G05','G06','G07'].includes(id)?id:'G03')+'"] .g2nav');
  if(!genesisMenuTarget||genesisMenuTarget.closest('[hidden]'))genesisMenuTarget=$('investigation').closest('.panel');
  genesisMenuSchedule();
 }
